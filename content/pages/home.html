@@ -5,43 +5,107 @@ $path: /
 $hidden: true
 
 ---
+{#- Sections follow the top-menu order: Research, Data, Code, People, About. -#}
+{%- set BIB = 'content/bibs/pubs.bib'|load_bibtex -%}
+{%- set peer = BIB|selectattr('keywords', 'equalto', 'peer-reviewed')|list -%}
+{%- set recent = BIB|selectattr('keywords', 'in', ['peer-reviewed', 'conference', 'in-review'])|sort(attribute='year', reverse=true)|list -%}
+{%- set datasets = g.docs('data') -%}
+{%- set n_mri = (g.docs('mri_diffusion')|length) + (g.docs('mri_functional')|length) -%}
+{%- set labels = {'peer-reviewed': 'peer-reviewed', 'conference': 'conference', 'in-review': 'preprint'} -%}
 
-<div class="video">
-  {% if false %}
-  <video autoplay muted preload loop playsinline id="video">
-    <!-- <source src="static/video/NeurodataIntroVideo_h265.mp4" type='video/mp4; codecs="hevc"' /> -->
-    <source src="{{g.static('/source/video/NeurodataIntroVideo_h264.mp4').url.path}}" type='video/mp4' />
-    <source src="{{g.static('/source/video/NeurodataIntroVideo_vp9.webm').url.path}}" type='video/webm; codecs="vp9"' />
-    <source src="{{g.static('/source/video/NeurodataIntroVideo_vp8.webm').url.path}}" type='video/webm; codecs="vp8"' />
-  </video>
-  <div class="copy">
-    <h2>Enabling Terascale Neuroscience</h2>
-    <a href="#" class="button expand">WHY NEURODATA?</a>
-    <p class="hidden">The revolution in neuroscientific data acquisition is creating an analysis challenge. We leverage cloud-computing technologies to enable large-scale neurodata storing, exploring, analyzing, and modeling, empowering scientists globally to generate and test theories of brain function and dysfunction.</p>
-  </div>
-  {% endif %}
-  <div class="home-parts">
-    <div class="home-part">
-      <h2>Neurodata</h2>
-      <p>Understand and improve animal and machine learning worldwide.</p>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Understand and improve animal and machine intelligences worldwide.</h1>
+      <p class="lede">Open-access neuroscience data, open-source statistical machine learning, and the papers behind them.</p>
+      <div class="btns">
+        <a class="btn primary" href="/project/ocp/#data">Browse datasets</a>
+        <a class="btn" href="/research/peer-reviewed/">Publications</a>
+      </div>
+      <div class="stats">
+        <div><b>{{peer|length}}</b>peer-reviewed papers</div>
+        <div><b>{{datasets|length}}</b>open datasets</div>
+        <div><b>{{n_mri}}</b>MRI studies</div>
+      </div>
     </div>
-    <div class="home-part">
-      <img src="{{g.static('/source/images/home/1.jpg').url.path}}" alt="Code background" />
-      <h2>Code</h2>
-      <p>(open source)</p>
-      <a class="link-full" href="{{g.url('/content/pages/code.html').path}}"></a>
-    </div>
-    <div class="home-part">
-      <img src="{{g.static('/source/images/home/2.jpg').url.path}}" alt="Data background" />
-      <h2>Data</h2>
-      <p>(open access)</p>
-      <a class="link-full" href="{{g.url('/content/projects/ocp.yaml').path}}"></a>
-    </div>
-    <div class="home-part">
-      <img src="{{g.static('/source/images/home/3.jpg').url.path}}" alt="Publications background" />
-      <h2>Publications</h2>
-      <p>(open access)</p>
-      <a class="link-full" href="{{g.url('/content/pages/research.html').path}}"></a>
+    <div class="mosaic" aria-hidden="true">
+      <img src="{{g.static('/source/images/home/3.jpg').url.path}}" alt="">
+      <img src="{{g.static('/source/images/home/2.jpg').url.path}}" alt="">
+      <img src="{{g.static('/source/images/home/1.jpg').url.path}}" alt="">
+      <img src="{{g.static('/source/images/data/kasthuri11thumb.jpg').url.path}}" alt="">
     </div>
   </div>
-</div>
+</section>
+
+<section class="band" id="research">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="kicker">Research</span><h2>Recent publications</h2></div><a href="/research/peer-reviewed/">All publications &rarr;</a></div>
+    {%- for item in recent[0:5] %}
+    <div class="pub-row">
+      <span class="yr">{{item.year}}</span>
+      <div>
+        <div class="t">{% if item.doi or item.url or item.arxivid %}<a href="{{item|print_link}}" target="_blank" rel="noopener">{{item|print_title|render|safe}}</a>{% else %}{{item|print_title|render|safe}}{% endif %}</div>
+        <div class="v">{{item|print_venue}}</div>
+      </div>
+      <span class="chip">{{labels[item.keywords]}}</span>
+    </div>
+    {%- endfor %}
+    <div class="grid g5" style="margin-top: 32px">
+      {%- for proj, href, img in [
+          ('Connectomes', '/project/connectomes/', 'data/kasthuri11thumb.jpg'),
+          ('Synaptomes', '/project/synaptomes/', 'data/collman15.jpg'),
+          ('Claritomes', '/project/claritomes/', 'data/deisseroth_thumb.jpg'),
+          ('Zebromes', '/project/zebromes/', 'data/hildebrand16_thumb.jpg'),
+          ('MRI', '/mri/', 'home/1.jpg')] %}
+      <a class="card img" href="{{href}}"><img src="{{g.static('/source/images/' + img).url.path}}" alt="" loading="lazy"><div class="body"><h3>{{proj}}</h3></div></a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="data">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="kicker">Data</span><h2>Open data, ready to load</h2></div><a href="/project/ocp/#data">All {{datasets|length}} datasets &rarr;</a></div>
+    <div class="grid g3">
+      <a class="card" href="/project/ocp/#data"><h3>Datasets</h3><p>{{datasets|length}} Open Connectome Project datasets, hosted on the Open NeuroData registry on AWS.</p></a>
+      <a class="card" href="/mri/#dmri"><h3>MRI Diffusion</h3><p>{{g.docs('mri_diffusion')|length}} diffusion MRI datasets, with connectomes produced by m2g.</p></a>
+      <a class="card" href="/mri/#fmri"><h3>MRI Functional</h3><p>{{g.docs('mri_functional')|length}} functional MRI datasets, with connectomes produced by m2g.</p></a>
+    </div>
+    <p class="note" style="margin-top: 16px">New here? Start with the <a href="/help/overview/">guides</a>: download, visualize, and annotate.</p>
+  </div>
+</section>
+
+<section class="band" id="code">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="kicker">Code</span><h2>Open-source packages</h2></div><a href="/code/">All code &rarr;</a></div>
+    <div class="grid g4">
+      <a class="card" href="/code/#hyppo"><h3>hyppo</h3><p>Multivariate hypothesis testing.</p><div class="meta"><code>pip install hyppo</code></div></a>
+      <a class="card" href="/code/#graspologic"><h3>graspologic</h3><p>Graph statistics, co-developed with Microsoft Research.</p><div class="meta"><code>pip install graspologic</code></div></a>
+      <a class="card" href="/code/#treeple"><h3>treeple</h3><p>scikit-learn-compatible oblique and honest trees.</p><div class="meta"><code>pip install treeple</code></div></a>
+      <a class="card" href="/code/#prolearn"><h3>prolearn</h3><p>Prospective learning: supervised learning for a process that changes over time, scored on its future.</p><div class="meta"><span class="chip">early development</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="people">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="kicker">People</span><h2>The lab</h2></div><a href="/about/team/">Team &rarr;</a></div>
+    <div class="grid g4">
+      <a class="card" href="/about/team/"><h3>Team</h3><p>Current members.</p></a>
+      <a class="card" href="/about/jovo/"><h3>Joshua Vogelstein</h3><p>PI: bio, CV, talks.</p></a>
+      <a class="card" href="/about/alum.html"><h3>Alumni</h3><p>Former members.</p></a>
+      <a class="card" href="/about/codeofconduct/"><h3>Code of Conduct</h3><p>How we work together.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="kicker">About</span><h2>Mission and support</h2></div></div>
+    <div class="grid g3">
+      <a class="card" href="/about/"><h3>Mission</h3><p>Understand and improve animal and machine intelligences worldwide.</p></a>
+      <div class="card"><h3><a href="/other/ross_funding/">Funding</a> &amp; <a href="/about/awards/">awards</a></h3><p>Grants that support the lab, and recognition of its work.</p></div>
+      <div class="card"><h3><a href="/other/press/">Press</a>, <a href="/other/events/">events</a>, <a href="/about/faqs/">FAQs</a></h3><p>Coverage of the lab, workshops we run, and common questions.</p></div>
+    </div>
+  </div>
+</section>

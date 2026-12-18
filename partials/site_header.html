@@ -1,0 +1,67 @@
+{#- Site header. Menu order and labels follow the approved plan. -#}
+{%- set p = doc.url.path if doc and doc.url else '/' -%}
+{%- set coll = doc.collection.basename if doc and doc.collection else '' -%}
+{%- if p.startswith('/research/') or (p.startswith('/project/') and p != '/project/ocp/') or p == '/projects/' -%}{% set section = 'research' %}
+{%- elif p.startswith('/data/') or p.startswith('/help/') or p == '/project/ocp/' or p == '/mri/' or p == '/catmaid/' -%}{% set section = 'data' %}
+{%- elif p == '/code/' or 'tools' in coll -%}{% set section = 'code' %}
+{%- elif p in ['/about/team/', '/about/jovo/', '/about/alum.html', '/about/codeofconduct/'] -%}{% set section = 'people' %}
+{%- elif p.startswith('/about/') or p.startswith('/other/') -%}{% set section = 'about' %}
+{%- else -%}{% set section = '' %}{%- endif -%}
+{%- set menus = [
+  ('research', 'Research', [
+    ('/research/peer-reviewed/', 'Publications', 'Peer-reviewed journal papers', ''),
+    ('/research/preprints/', 'Preprints', 'In review', ''),
+    ('/research/talks/', 'Talks &amp; Posters', '', ''),
+    ('/projects/', 'Projects', '', ''),
+    ('/project/connectomes/', 'Connectomes', '', 'sub'),
+    ('/project/synaptomes/', 'Synaptomes', '', 'sub'),
+    ('/project/claritomes/', 'Claritomes', '', 'sub'),
+    ('/project/zebromes/', 'Zebromes', '', 'sub'),
+    ('/mri/', 'MRI', '', 'sub'),
+  ]),
+  ('data', 'Data', [
+    ('/project/ocp/#data', 'Datasets', 'Open Connectome Project datasets', ''),
+    ('/mri/#dmri', 'MRI Diffusion', '', ''),
+    ('/mri/#fmri', 'MRI Functional', '', ''),
+    ('/help/overview/', 'Guides', 'Download, visualize, annotate', ''),
+  ]),
+  ('code', 'Code', [
+    ('/code/#active', 'Active', '', ''),
+    ('/code/#stable', 'Stable', '', ''),
+    ('/code/#contributions', 'Contributions', 'Our work in other open-source projects', ''),
+    ('/code/#archived', 'Archived', '', ''),
+  ]),
+  ('people', 'People', [
+    ('/about/team/', 'Team', '', ''),
+    ('/about/jovo/', 'Joshua Vogelstein', '', ''),
+    ('/about/alum.html', 'Alumni', '', ''),
+    ('/about/codeofconduct/', 'Code of Conduct', '', ''),
+  ]),
+  ('about', 'About', [
+    ('/about/', 'Mission', '', ''),
+    ('/other/ross_funding/', 'Funding', '', ''),
+    ('/about/awards/', 'Awards', '', ''),
+    ('/other/press/', 'Press', '', ''),
+    ('/other/events/', 'Events', '', ''),
+    ('/about/faqs/', 'FAQs', '', ''),
+  ]),
+] -%}
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">neuro<span>data</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      {%- for key, label, items in menus %}
+      <div class="nav-item{% if key == section %} current{% endif %}">
+        <button type="button" aria-expanded="false">{{label}}</button>
+        <div class="nav-menu">
+          {%- for href, text, hint, cls in items %}
+          <a href="{{href}}"{% if cls %} class="{{cls}}"{% endif %}>{{text|safe}}{% if hint %}<small>{{hint}}</small>{% endif %}</a>
+          {%- endfor %}
+        </div>
+      </div>
+      {%- endfor %}
+    </nav>
+    <a class="join-btn" href="/join/">Join</a>
+  </div>
+</header>

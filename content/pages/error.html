@@ -4,21 +4,8 @@ $hidden: true
 $path: /error.html
 ---
 
-<style>
-    h2 {background:black;}
-    .main {background:black; height: 100%;}
-    .content {margin: auto;display: block;width: 40%; color:white; text-align: center}
-</style>
-
-<div class="header">
+<div class="error-page">
     <h2>Missing</h2>
-</div>
-
-<img class="content"
-    src={{g.static("/source/images/brain.jpg").url.path}} 
-    width=500px
->
-
-<div class="content">
-Expecting something here?  Send a message: <a href=mailto:support@neurodata.io>support@neurodata.io</a>
+    <img src="{{g.static('/source/images/brain.jpg').url.path}}" alt="">
+    <p>Expecting something here?  Send a message: <a href="mailto:support@neurodata.io">support@neurodata.io</a></p>
 </div>

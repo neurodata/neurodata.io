@@ -37,5 +37,8 @@
         {% endif %}
         {% set package = item %}
         {% include 'partials/package_icons.html' %} 
+        {% if item.collection is defined and item.collection and 'tools' in item.collection.basename %}
+        <p><a href="{{item.url.path}}">{{item.name}} page &rarr;</a>{% if item.base == 'forests' %} &middot; superseded by <a href="/code/#treeple">treeple</a>{% endif %}</p>
+        {% endif %}
     </div>
 </div>
