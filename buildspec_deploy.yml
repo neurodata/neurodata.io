@@ -2,9 +2,13 @@ version: 0.2
 
 phases:
   install:
+    # Grow 2.x needs Python >=3.10. runtime-versions only applies on Ubuntu
+    # standard 5.0+ / Amazon Linux standard 4.0+ images.
+    runtime-versions:
+      python: 3.12
     commands:
       - echo Installing grow
-      - pip install grow==1.0.4 pyyaml==5.3.1 bibtexparser==1.2.0 jinja2==2.11.3
+      - pip install grow==2.6.0 bibtexparser==1.2.0
       - apt-get update
       - apt-get install yarn
       - yarn install
@@ -20,8 +24,6 @@ phases:
       # the actual build logs. Until that's debugged with real logs, the PDF
       # goes back to being built out-of-band and committed directly to
       # source/images/people/jovo_cv_SOM.pdf (still works, just not automatic).
-      # 3/10/2023 dependency conflict resolution
-      - pip install markupsafe==2.0.1
       - grow install
       - grow build --deployment default
       - mkdir build/bib_files
