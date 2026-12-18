@@ -1,2 +1,2 @@
 git+https://github.com/neurodata/grow-ext-bibtex-print.git@master#egg=grow-ext-bibtex-print
-git+https://github.com/grow/grow-ext-html-min
+git+https://github.com/grow/grow-ext-html-min@31c010acdea9e2965afc75ff905207b71167456d#egg=grow-ext-html-min
