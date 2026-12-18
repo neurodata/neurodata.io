@@ -4,7 +4,7 @@
 {%- set first_viz = (doc.data|selectattr('viz')|first) if doc.data else none -%}
 {%- set has_tools = (doc.tools is defined and doc.tools) or (doc.analyses is defined and doc.analyses) -%}
 
-<div class="ds-hero">
+<div class="ds-head"><div class="ds-hero">
   <div>
     <div class="crumbs"><a href="/project/ocp/#data">Data</a> / <a href="/project/ocp/#data">Datasets</a> / {{doc.title}}</div>
     {% if doc.data_types %}<p style="margin: 14px 0 0"><span class="chip">{{doc.data_types}}</span></p>{% endif %}
@@ -24,7 +24,7 @@
   {% elif doc.thumb %}
   <figure><img src="{{g.static('/source/images/data/' + doc.thumb).url.path}}" alt="{{doc.title}}"></figure>
   {% endif %}
-</div>
+</div></div>
 
 <div class="ds-body">
 <div class="ds-layout">
