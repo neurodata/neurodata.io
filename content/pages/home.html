@@ -72,7 +72,9 @@ packages:
 <div class="home">
 
 <section class="hero">
-  <div class="yt" aria-hidden="true"><div id="yt-player"></div></div>
+  <div class="yt" aria-hidden="true"><iframe id="yt-player" title="Zooming in on Connectomics (background video)" tabindex="-1"
+    src="https://www.youtube.com/embed/{{doc.hero_video_id}}?autoplay=1&amp;mute=1&amp;controls=0&amp;start={{doc.hero_video_start}}&amp;playsinline=1&amp;rel=0&amp;iv_load_policy=3&amp;disablekb=1&amp;fs=0&amp;enablejsapi=1"
+    allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
   <div class="wrap">
     <h1>understand and improve <span>natural and artificial intelligence worldwide.</span></h1>
   </div>
@@ -154,26 +156,24 @@ packages:
 </div>
 
 <script>
-/* Hero video: muted YouTube embed from START; on end, jump back to START
-   (a plain YouTube loop restarts at 0:00). YouTube only plays embeds on
-   pages served over http(s). Uses the standard youtube.com player: with the
-   youtube-nocookie host, autoplay did not start on the Netlify preview. */
+/* Hero video: a plain YouTube iframe with autoplay=1&mute=1 in its URL, so it
+   starts muted from the first frame (the form browsers allow to autoplay).
+   The IFrame API only attaches afterwards: on end, jump back to START, since a
+   plain YouTube loop restarts at 0:00. If the browser still blocks autoplay,
+   clicks reach YouTube's play button after 4 s. */
 (function () {
-  var START = {{doc.hero_video_start}}, ID = '{{doc.hero_video_id}}', box = document.querySelector('.home .hero .yt');
+  var START = {{doc.hero_video_start}}, box = document.querySelector('.home .hero .yt');
   window.onYouTubeIframeAPIReady = function () {
-    new YT.Player('yt-player', {
-      videoId: ID,
-      playerVars: { autoplay: 1, mute: 1, controls: 0, start: START, playsinline: 1, rel: 0, disablekb: 1, fs: 0, iv_load_policy: 3, origin: location.origin },
-      events: {
-        onReady: function (e) { e.target.mute(); e.target.playVideo();
-          /* If the browser still blocks autoplay, let a click on YouTube's play button through. */
-          setTimeout(function () { if (e.target.getPlayerState() !== YT.PlayerState.PLAYING) box.classList.add('clickable'); }, 4000); },
-        onStateChange: function (e) {
-          if (e.data === YT.PlayerState.PLAYING) box.classList.remove('clickable');
-          if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(START, true); e.target.playVideo(); }
-        }
+    new YT.Player('yt-player', { events: {
+      onReady: function (e) {
+        e.target.mute(); e.target.playVideo();
+        setTimeout(function () { if (e.target.getPlayerState() !== YT.PlayerState.PLAYING) box.classList.add('clickable'); }, 4000);
+      },
+      onStateChange: function (e) {
+        if (e.data === YT.PlayerState.PLAYING) box.classList.remove('clickable');
+        if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(START, true); e.target.playVideo(); }
       }
-    });
+    }});
   };
   var t = document.createElement('script'); t.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(t);
 })();
