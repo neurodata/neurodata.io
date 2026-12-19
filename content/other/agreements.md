@@ -22,7 +22,7 @@ We agree to focus the majority of our [energy](http://a.co/aPrBEkq) to research 
 
 We agree to focus our research on projects that we are maximally intrinsically motivated to complete, are likely to be successful given our resources, and are mission critical. 
 
-In the context of each of our research goals, we may have many different interests.  The mission of NeuroData, as stated in our [mission statement](https://neurodata.io/about/), <b>is to understand and improve machine and animal learning, worldwide</b>. The research projects that we primarily work on, while on the NeuroData team,  satisfy the following three criteria:
+In the context of each of our research goals, we may have many different interests.  The mission of NeuroData, as stated in our [mission statement](https://neurodata.io/about/), <b>is to understand and improve natural and artificial intelligence, worldwide</b>. The research projects that we primarily work on, while on the NeuroData team,  satisfy the following three criteria:
 
 1. the project is highly significant with respect to our mission,
 2. given my current resources, my estimate of the probability that I can satisfactorily "complete" this project is high (which includes shooting for the stars and landing on a mountain, or even a gently rolling hill; but excludes shooting for the stars and crashing into the ocean), and
