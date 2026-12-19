@@ -9,10 +9,6 @@ $hidden: true
 hero_video_id: 1aVNRZtxeIU
 hero_video_start: 8
 
-# Public, non-fork repositories in github.com/neurodata, from the GitHub search
-# API on 2026-12-18 (query: org:neurodata is:public). Update by hand.
-repo_count: 231
-
 projects:
   - name: connectomes
     href: /project/connectomes/
@@ -62,13 +58,18 @@ packages:
 {%- set recent = BIB|selectattr('keywords', 'in', ['peer-reviewed', 'conference', 'in-review'])|sort(attribute='year', reverse=true)|list -%}
 {%- set n_data = (g.docs('data')|length) + (g.docs('mri_diffusion')|length) + (g.docs('mri_functional')|length) -%}
 {%- set fd = g.doc('/content/data/' ~ doc.featured_dataset ~ '.yaml') -%}
+{#- Open source code = the lab's own packages listed on the Code page:
+    Active + Stable + Archived (tool pages not promoted, plus other earlier projects). -#}
+{%- set code = g.doc('/content/pages/code.html') -%}
+{%- set n_archived = g.docs('tools')|rejectattr('base', 'in', code.promoted)|list|length -%}
+{%- set n_code = (code.active|length) + (code.stable|length) + n_archived + (code.other_archived|length) -%}
 
 <div class="home">
 
 <section class="hero">
   <div class="yt" aria-hidden="true"><div id="yt-player"></div></div>
   <div class="wrap">
-    <h1>understand and improve <span>animal and machine intelligences worldwide.</span></h1>
+    <h1>understand and improve <span>natural and artificial intelligence worldwide.</span></h1>
   </div>
   <a class="watch" href="https://www.youtube.com/watch?v={{doc.hero_video_id}}" target="_blank" rel="noopener">watch the full video &rarr;</a>
 </section>
@@ -81,7 +82,7 @@ packages:
     <div class="stats">
       <div><b>{{n_papers}}</b><span>open access papers</span></div>
       <div><b>{{n_data}}</b><span>open data</span></div>
-      <div><b>{{doc.repo_count}}</b><span>open source code</span></div>
+      <div><b>{{n_code}}</b><span>open source code</span></div>
     </div>
   </div>
   <figure><img src="{{g.static('/source/images/data/kasthuri11.jpg').url.path}}" alt=""></figure>
