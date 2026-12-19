@@ -338,9 +338,11 @@ ul.cv-item span { display: block; }
 .home .dark { background: var(--night); color: var(--night-ink); }
 .home h2, .home .hero h1 { text-transform: lowercase; letter-spacing: -.01em; }
 .home .hero { position: relative; min-height: calc(100vh - 64px); display: flex; align-items: flex-end; overflow: hidden; background: var(--night); margin-top: -64px; padding-top: 64px; }
-.home .hero .yt { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: .8; }
+.home .hero .yt { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: .8; container-type: size; }
 .home .hero .yt.clickable { pointer-events: auto; z-index: 3; }
-.home .hero .yt iframe { position: absolute; top: 50%; left: 50%; width: max(100%, 177.78vh); height: max(100%, 56.25vw); transform: translate(-50%, -50%); border: 0; }
+.home .hero .yt iframe { position: absolute; top: 50%; left: 50%; width: max(100%, 177.78vh); height: max(100%, 56.25vw); transform: translate(-50%, -50%); border: 0; max-width: none; max-height: none; }
+/* Cover the hero box itself (not the viewport), whatever its height: 16:9 video, cropped to fill. */
+@supports (width: 1cqh) { .home .hero .yt iframe { width: max(100cqw, 177.78cqh); height: max(100cqh, 56.25cqw); } }
 .home .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,7,11,.2) 0%, rgba(5,7,11,.15) 45%, rgba(5,7,11,.92) 100%); pointer-events: none; }
 .home .hero .wrap { position: relative; z-index: 1; width: 100%; padding-bottom: 9vh; }
 .home .hero h1 { font-size: clamp(44px, 7.4vw, 112px); line-height: .98; color: #fff; max-width: 14ch; margin: 0; }
