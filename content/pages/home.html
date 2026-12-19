@@ -54,7 +54,11 @@ packages:
 ---
 {#- Sections follow the top-menu order: Research, Data, Code, People, About. -#}
 {%- set BIB = 'content/bibs/pubs.bib'|load_bibtex -%}
-{%- set n_papers = BIB|selectattr('keywords', 'equalto', 'peer-reviewed')|list|length -%}
+{#- Papers = every lab publication in pubs.bib: journal, conference, preprint
+    (in-review), technical report, book, and other (reviews, opinions, reports).
+    Excludes 'omit' (other labs' papers cited on dataset pages) and 'abspos'
+    (conference abstracts and posters). -#}
+{%- set n_papers = BIB|selectattr('keywords', 'in', ['peer-reviewed', 'conference', 'in-review', 'tech', 'book', 'other'])|list|length -%}
 {%- set recent = BIB|selectattr('keywords', 'in', ['peer-reviewed', 'conference', 'in-review'])|sort(attribute='year', reverse=true)|list -%}
 {%- set n_data = (g.docs('data')|length) + (g.docs('mri_diffusion')|length) + (g.docs('mri_functional')|length) -%}
 {%- set fd = g.doc('/content/data/' ~ doc.featured_dataset ~ '.yaml') -%}
