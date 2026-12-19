@@ -156,16 +156,22 @@ packages:
 <script>
 /* Hero video: muted YouTube embed from START; on end, jump back to START
    (a plain YouTube loop restarts at 0:00). YouTube only plays embeds on
-   pages served over http(s). */
+   pages served over http(s). Uses the standard youtube.com player: with the
+   youtube-nocookie host, autoplay did not start on the Netlify preview. */
 (function () {
-  var START = {{doc.hero_video_start}}, ID = '{{doc.hero_video_id}}';
+  var START = {{doc.hero_video_start}}, ID = '{{doc.hero_video_id}}', box = document.querySelector('.home .hero .yt');
   window.onYouTubeIframeAPIReady = function () {
     new YT.Player('yt-player', {
-      videoId: ID, host: 'https://www.youtube-nocookie.com',
-      playerVars: { autoplay: 1, mute: 1, controls: 0, start: START, playsinline: 1, rel: 0, disablekb: 1, fs: 0, iv_load_policy: 3 },
+      videoId: ID,
+      playerVars: { autoplay: 1, mute: 1, controls: 0, start: START, playsinline: 1, rel: 0, disablekb: 1, fs: 0, iv_load_policy: 3, origin: location.origin },
       events: {
-        onReady: function (e) { e.target.mute(); e.target.playVideo(); },
-        onStateChange: function (e) { if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(START, true); e.target.playVideo(); } }
+        onReady: function (e) { e.target.mute(); e.target.playVideo();
+          /* If the browser still blocks autoplay, let a click on YouTube's play button through. */
+          setTimeout(function () { if (e.target.getPlayerState() !== YT.PlayerState.PLAYING) box.classList.add('clickable'); }, 4000); },
+        onStateChange: function (e) {
+          if (e.data === YT.PlayerState.PLAYING) box.classList.remove('clickable');
+          if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(START, true); e.target.playVideo(); }
+        }
       }
     });
   };
