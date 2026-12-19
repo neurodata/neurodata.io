@@ -31,7 +31,7 @@
   --bg: #fbfaf7;
   --ink: #1d1d1b;
   --muted: #6b6a65;
-  --accent: #1A4D8F;
+  --accent: #7c3aed;
   --rule: #e2e0d8;
   --panel: #f1efe8;
   --on-accent: #ffffff;
@@ -57,7 +57,7 @@
     --bg: #1b1b1a;
     --ink: #ecebe6;
     --muted: #a9a79f;
-    --accent: #8AB4F0;
+    --accent: color-mix(in srgb, #7c3aed 62%, #ffffff);
     --rule: #3a3936;
     --panel: #232322;
     --on-accent: #05070b;
@@ -434,8 +434,8 @@ ul.cv-item span { display: block; }
 .home .blocks h3 { font-size: clamp(32px, 3.4vw, 48px); margin: 0 0 12px; text-transform: lowercase; color: inherit; }
 .home .blocks p { margin: 0; max-width: 34ch; }
 .home .b1 { background: var(--night-2); color: #fff; } .home .b1 p { color: var(--night-muted); }
-.home .b2 { background: var(--blue); color: #fff; }
-.home .b3 { background: var(--hi); color: #fff; }
+.home .b2 { background: var(--hi); color: #fff; }
+.home .b3 { background: var(--hi-light); color: var(--night); }
 @media (max-width: 860px) { .home .blocks { grid-template-columns: minmax(0, 1fr); } .home .blocks a { min-height: 240px; } }
 
 /* generic bands and cards (used by the Code page) */
