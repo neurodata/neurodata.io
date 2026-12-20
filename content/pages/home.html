@@ -73,7 +73,7 @@ packages:
 
 <section class="hero">
   <div class="yt" aria-hidden="true"><iframe id="yt-player" title="Zooming in on Connectomics (background video)" tabindex="-1"
-    data-src="https://www.youtube.com/embed/{{doc.hero_video_id}}?autoplay=1&amp;mute=1&amp;controls=0&amp;start={{doc.hero_video_start}}&amp;playsinline=1&amp;rel=0&amp;iv_load_policy=3&amp;disablekb=1&amp;fs=0&amp;enablejsapi=1"
+    src="https://www.youtube.com/embed/{{doc.hero_video_id}}?autoplay=1&amp;mute=1&amp;controls=0&amp;start={{doc.hero_video_start}}&amp;playsinline=1&amp;rel=0&amp;iv_load_policy=3&amp;disablekb=1&amp;fs=0&amp;enablejsapi=1"
     allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
   <div class="wrap">
     <h1>understand and improve <span>natural</span> and <span>artificial</span> intelligence worldwide.</h1>
@@ -158,15 +158,12 @@ packages:
 <script>
 /* Hero video: a plain YouTube iframe with autoplay=1&mute=1 in its URL, so it
    starts muted from the first frame (the form browsers allow to autoplay).
-   Not loaded at all for visitors who ask for reduced motion. The IFrame API
+   The IFrame API
    attaches afterwards only to jump back to START at the end (a plain YouTube
    loop restarts at 0:00). If playback never starts (autoplay blocked), clicks
    reach YouTube's play button after 4 s. */
 (function () {
   var START = {{doc.hero_video_start}}, box = document.querySelector('.home .hero .yt');
-  var frame = document.getElementById('yt-player');
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { box.remove(); return; }
-  frame.src = frame.getAttribute('data-src');
   window.onYouTubeIframeAPIReady = function () {
     new YT.Player('yt-player', { events: {
       onReady: function (e) {
