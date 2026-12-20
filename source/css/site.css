@@ -23,14 +23,14 @@
   color-scheme: dark;
   --night: #05070b; --night-2: #0a0f16; --night-ink: #f4f7fb; --night-muted: #a6b2c4; --night-rule: #283244;
   --gold: #f6c343; --blue: #2189db; --green: #2E7D5B;
-  /* Accent: one purple, from jovo/decks (neuro-newco/deck.css, --purple: #7c3aed). */
-  --hi: #9061f9;
-  --hi-light: #9061f9;
-  --hi-text: #9061f9;
+  /* Accent: one magenta-pink, 8.2:1 on --bg. */
+  --hi: #e879f9;
+  --hi-light: #e879f9;
+  --hi-text: #e879f9;
   --bg: #05070b;
   --ink: #f4f7fb;
   --muted: #a6b2c4;
-  --accent: #9061f9;
+  --accent: #e879f9;
   --rule: #283244;
   --panel: #0f141c;
   --on-accent: #05070b;
