@@ -23,10 +23,9 @@
   color-scheme: light dark;
   --night: #05070b; --night-2: #0a0f16; --night-ink: #f4f7fb; --night-muted: #a6b2c4; --night-rule: #283244;
   --gold: #f6c343; --blue: #2189db; --green: #2E7D5B;
-  /* Accent: the purple from jovo/decks (neuro-newco/deck.css, --purple: #7c3aed).
-     --hi-light is the same hue lightened for small text on the dark bands. */
+  /* Accent: one purple, from jovo/decks (neuro-newco/deck.css, --purple: #7c3aed). */
   --hi: #7c3aed;
-  --hi-light: color-mix(in srgb, #7c3aed 62%, #ffffff);
+  --hi-light: #7c3aed;
   --hi-text: #7c3aed;
   --bg: #fbfaf7;
   --ink: #1d1d1b;
@@ -57,13 +56,12 @@
     --bg: #1b1b1a;
     --ink: #ecebe6;
     --muted: #a9a79f;
-    --accent: color-mix(in srgb, #7c3aed 62%, #ffffff);
+    --accent: #7c3aed;
     --rule: #3a3936;
     --panel: #232322;
     --on-accent: #05070b;
     --shadow: 0 16px 40px rgba(0, 0, 0, .6);
     --icon-filter: invert(1) brightness(1.1);
-    --hi-text: color-mix(in srgb, #7c3aed 62%, #ffffff);
   }
 }
 
@@ -434,8 +432,8 @@ ul.cv-item span { display: block; }
 .home .blocks h3 { font-size: clamp(32px, 3.4vw, 48px); margin: 0 0 12px; text-transform: lowercase; color: inherit; }
 .home .blocks p { margin: 0; max-width: 34ch; }
 .home .b1 { background: var(--night-2); color: #fff; } .home .b1 p { color: var(--night-muted); }
-.home .b2 { background: var(--hi); color: #fff; }
-.home .b3 { background: var(--hi-light); color: var(--night); }
+.home .b2 { background: var(--panel); color: var(--ink); } .home .b2 p { color: var(--muted); }
+.home .b3 { background: var(--hi); color: #fff; }
 @media (max-width: 860px) { .home .blocks { grid-template-columns: minmax(0, 1fr); } .home .blocks a { min-height: 240px; } }
 
 /* generic bands and cards (used by the Code page) */
