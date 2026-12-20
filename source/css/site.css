@@ -21,7 +21,6 @@
  */
 :root {
   color-scheme: dark;
-  color-scheme: light dark;
   --night: #05070b; --night-2: #0a0f16; --night-ink: #f4f7fb; --night-muted: #a6b2c4; --night-rule: #283244;
   --gold: #f6c343; --blue: #2189db; --green: #2E7D5B;
   /* Accent: one purple, from jovo/decks (neuro-newco/deck.css, --purple: #7c3aed). */
@@ -216,7 +215,7 @@ main.main { display: block; min-height: 50vh; }
 .members > .col:hover { border-color: var(--accent); }
 .members .bw { display: none; }
 .members .color { order: -1; aspect-ratio: 1 / 1; background-color: var(--panel) !important; background-size: cover !important; }
-.members .color:not([style]) { background: var(--panel) url("../images/user-silhouette.png") no-repeat center / 40% !important; }
+.members .color:not([style]) { background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='36' r='18' fill='%23a6b2c4'/%3E%3Cpath d='M16 92c0-20 15-34 34-34s34 14 34 34z' fill='%23a6b2c4'/%3E%3C/svg%3E") no-repeat center / 40% !important; }
 .members .ids { display: block; padding: 0 14px; }
 .members .ids.name { font-family: var(--font-title); font-size: .98rem; padding-top: 12px; color: var(--ink); }
 .members .ids.name img { height: 14px; width: auto; vertical-align: -1px; margin-left: 4px; }
@@ -249,7 +248,7 @@ main.main { display: block; min-height: 50vh; }
 .item > .content > p:first-child { margin-top: 12px; }
 .tool-package > div { margin-bottom: 8px; }
 .tool-package h6, .item .content h6 { display: flex; align-items: center; gap: 6px; margin: .6em 0 .3em; font-size: .95rem; }
-.tool-package h6 img { filter: var(--icon-filter) grayscale(100%); }
+.tool-package h6 img { filter: grayscale(1) brightness(0) invert(.9); }
 .options { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
 .options .link img { width: 20px; height: 20px; filter: brightness(0) invert(1); opacity: .7; }
 .options .link a:hover img { opacity: 1; }
