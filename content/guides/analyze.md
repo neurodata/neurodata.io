@@ -18,4 +18,4 @@ To perform computations on datasets we recommend [Igneous](https://github.com/se
 
 ### Analysis pipelines
 
-Our analysis pipelines are under active development.  Please take a look at our list of maintained [tools]([url('/content/pages/tools.html')]).  We are currently working on guides for cell detections and registration pipelines. If there's anything else you would like to see, please let us know.
+Our analysis pipelines are under active development.  Please take a look at our list of maintained [tools]([url('/content/pages/code.html')]).  We are currently working on guides for cell detections and registration pipelines. If there's anything else you would like to see, please let us know.
