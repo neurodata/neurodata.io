@@ -8,7 +8,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#05070b" />
     <title>{{_(doc.title)}}</title>
-    <meta name="Description" content="Extending and fusing statistical machine learning to address the most important brain science and mental health questions of our time" />
+    <meta name="description" content="NeuroData at Johns Hopkins: understand and improve natural and artificial intelligence worldwide. Open access papers, open data, open source code." />
+    <meta property="og:site_name" content="neurodata">
+    <meta property="og:title" content="{{_(doc.title)}}">
+    <meta property="og:description" content="Understand and improve natural and artificial intelligence worldwide. Open access papers, open data, open source code.">
+    <meta property="og:type" content="website">
+    {% if doc and doc.url %}<meta property="og:url" content="https://neurodata.io{{doc.url.path}}">{% endif %}
+    <meta property="og:image" content="https://neurodata.io{{g.static('/source/images/og.png').url.path}}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="apple-touch-icon" sizes="57x57" href="{{g.static('/source/favicons/apple-icon-57x57.png').url.path}}">
     <link rel="apple-touch-icon" sizes="60x60" href="{{g.static('/source/favicons/apple-icon-60x60.png').url.path}}">
     <link rel="apple-touch-icon" sizes="72x72" href="{{g.static('/source/favicons/apple-icon-72x72.png').url.path}}">
@@ -23,25 +32,12 @@
     <link rel="icon" type="image/png" sizes="96x96" href="{{g.static('/source/favicons/favicon-96x96.png').url.path}}">
     <link rel="icon" type="image/png" sizes="16x16" href="{{g.static('/source/favicons/favicon-16x16.png').url.path}}">
     <link rel="manifest" href="{{g.static('/source/favicons/manifest.json').url.path}}">
-    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileColor" content="#05070b">
     <meta name="msapplication-TileImage" content="{{g.static('/source/favicons/ms-icon-144x144.png').url.path}}">
     <link rel="preload" href="{{g.static('/source/fonts/newcm/NewCM10-Book.woff2').url.path}}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{g.static('/source/css/theme.css').url.path}}" />
     <link rel="stylesheet" href="{{stylesheet}}" />
     {% if doc and doc.url and doc.url.path == '/' %}
     <link rel="preload" as="image" href="{{g.static('/source/images/home/hero-poster.jpg').url.path}}">
-    {% endif %}
-    {% if env.name == 'prod' %}
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-69121088-1"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-        gtag('js', new Date());
-
-        gtag('config', 'UA-69121088-1');
-    </script>
     {% endif %}
 </head>
