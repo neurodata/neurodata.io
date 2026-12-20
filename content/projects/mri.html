@@ -124,8 +124,8 @@ related_papers:
 
                 {% for data in g.docs('mri_diffusion', order_by='name') %}
                     <tr>
-                        <td><a href="{{data.link}}" target="_blank" rel="noopener">{{data.name}}</a></td>
-                        <td><a href="{{data.csv}}" target="_blank" rel="noopener">[@csv]</a></td>
+                        <td>{% if data.link and data.link != 'n/a' %}<a href="{{data.link}}" target="_blank" rel="noopener">{{data.name}}</a>{% else %}{{data.name}}{% endif %}</td>
+                        <td>{% if data.csv and data.csv != 'n/a' %}<a href="{{data.csv}}" target="_blank" rel="noopener">[@csv]</a>{% else %}&ndash;{% endif %}</td>
                         <td class="item">
                                 {% if data.connectomes %}
                                 <a href="{{data.connectomes}}" target="_blank" rel="noopener" class="button">Download Connectomes</a>
@@ -159,8 +159,8 @@ related_papers:
 
                 {% for data in g.docs('mri_functional', order_by='name') %}
                     <tr>
-                        <td><a href="{{data.link}}" target="_blank" rel="noopener">{{data.name}}</a></td>
-                        <td><a href="{{data.csv}}" target="_blank" rel="noopener">[@csv]</a></td>
+                        <td>{% if data.link and data.link != 'n/a' %}<a href="{{data.link}}" target="_blank" rel="noopener">{{data.name}}</a>{% else %}{{data.name}}{% endif %}</td>
+                        <td>{% if data.csv and data.csv != 'n/a' %}<a href="{{data.csv}}" target="_blank" rel="noopener">[@csv]</a>{% else %}&ndash;{% endif %}</td>
                         <td class="item">
                           {% if data.connectomes %}
                           <a href="{{data.connectomes}}" target="_blank" rel="noopener" class="button">Download Connectomes</a>
