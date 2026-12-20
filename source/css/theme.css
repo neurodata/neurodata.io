@@ -1,0 +1,57 @@
+/*
+ * Shared theme for neurodata.io, jovo.me and the ProLearn docs.
+ *
+ * neurodata.io loads this file directly. jovo.me and docs.neurodata.io/ProLearn
+ * load it from jsDelivr, which serves this repository's deploy branch:
+ *   https://cdn.jsdelivr.net/gh/neurodata/neurodata.io@deploy/source/css/theme.css
+ * so a change here reaches all three sites. jsDelivr caches a branch for up to
+ * 12 hours at the CDN and 7 days in browsers; purge with
+ *   https://purge.jsdelivr.net/gh/neurodata/neurodata.io@deploy/source/css/theme.css
+ *
+ * Fonts: New Computer Modern (GUST Font License, ../fonts/newcm/), subset to
+ * Latin, Latin Extended-A, Greek and common punctuation and math.
+ * Colours: the dark palette of github.com/jovo/agent-council (slides/theme/base.css),
+ * plus one rule for the two accents:
+ *   --nd-em   pink, marks emphasis, never clickable
+ *   --nd-link gold, marks links and controls
+ */
+
+@font-face { font-family: "NewCM Title"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/newcm/NewCMSans10-Bold.woff2") format("woff2"); }
+@font-face { font-family: "NewCM Body"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/newcm/NewCM10-Book.woff2") format("woff2"); }
+@font-face { font-family: "NewCM Body"; font-weight: 400; font-style: italic; font-display: swap; src: url("../fonts/newcm/NewCM10-BookItalic.woff2") format("woff2"); }
+@font-face { font-family: "NewCM Body"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/newcm/NewCM10-Bold.woff2") format("woff2"); }
+@font-face { font-family: "NewCM Body"; font-weight: 700; font-style: italic; font-display: swap; src: url("../fonts/newcm/NewCM10-BoldItalic.woff2") format("woff2"); }
+
+:root {
+  color-scheme: dark;
+
+  --nd-bg: #05070b;        /* page */
+  --nd-bg-2: #0a0f16;      /* bands, menus, code */
+  --nd-panel: #0f141c;     /* cards */
+  --nd-ink: #f4f7fb;       /* main text */
+  --nd-muted: #a6b2c4;     /* secondary text */
+  --nd-rule: #283244;      /* borders */
+  --nd-em: #e879f9;        /* emphasis: 8.2:1 on --nd-bg */
+  --nd-link: #f6c343;      /* links: 12.3:1 on --nd-bg */
+  --nd-link-line: rgba(246, 195, 67, .45);
+
+  --nd-font-title: "NewCM Title", "Helvetica Neue", Arial, sans-serif;
+  --nd-font-body: "NewCM Body", Georgia, "Times New Roman", serif;
+  --nd-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --nd-code-comment: #7d8b9e;
+  --nd-code-keyword: #e879f9;
+  --nd-code-string: #9ed99b;
+  --nd-code-number: #f6c343;
+}
+
+/* Wordmark: the second half of a site's name in pink, e.g. neuro<span>data</span>. */
+.nd-wordmark { font-family: var(--nd-font-title); font-weight: 700; color: var(--nd-ink); letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+.nd-wordmark span { color: var(--nd-em); }
+
+/* The line at the foot of every page that links the family of sites. */
+.nd-family { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin: 0; padding: 18px 20px; border-top: 1px solid var(--nd-rule); background: var(--nd-bg); font-family: var(--nd-font-title); font-size: .85rem; list-style: none; }
+.nd-family a { color: var(--nd-muted); text-decoration: none; }
+.nd-family a span { color: var(--nd-em); }
+.nd-family a:hover { color: var(--nd-ink); }
+.nd-family a[aria-current="page"] { color: var(--nd-ink); }

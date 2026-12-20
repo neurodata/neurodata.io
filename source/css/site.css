@@ -1,53 +1,35 @@
 /*
- * neurodata.io site stylesheet.
- *
- * Fonts: New Computer Modern (GUST Font License, /static/fonts/newcm/),
- * subset to Latin, Latin Extended-A, Greek and common punctuation/math.
- * Colour tokens: the "base" theme of github.com/jovo/agent-council
- * (slides/theme/base.css). Light mode uses its light ("invert") palette,
- * dark mode its default palette.
+ * neurodata.io site stylesheet. Fonts and colours come from theme.css, which
+ * jovo.me and the ProLearn docs share; this file maps them to the names used here.
  */
 
-@font-face { font-family: "NewCM Title"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/newcm/NewCMSans10-Bold.woff2") format("woff2"); }
-@font-face { font-family: "NewCM Body"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/newcm/NewCM10-Book.woff2") format("woff2"); }
-@font-face { font-family: "NewCM Body"; font-weight: 400; font-style: italic; font-display: swap; src: url("../fonts/newcm/NewCM10-BookItalic.woff2") format("woff2"); }
-@font-face { font-family: "NewCM Body"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/newcm/NewCM10-Bold.woff2") format("woff2"); }
-@font-face { font-family: "NewCM Body"; font-weight: 700; font-style: italic; font-display: swap; src: url("../fonts/newcm/NewCM10-BoldItalic.woff2") format("woff2"); }
-
-/* ---------- tokens ----------
- * From github.com/jovo/agent-council:
- *   dark bands  = slides/theme/base.css default palette (night, gold)
- *   paper       = page/review.html palette (warm paper, ink, xref blue)
- */
 :root {
-  color-scheme: dark;
-  --night: #05070b; --night-2: #0a0f16; --night-ink: #f4f7fb; --night-muted: #a6b2c4; --night-rule: #283244;
-  --gold: #f6c343; --blue: #2189db; --green: #2E7D5B;
+  --night: var(--nd-bg); --night-2: var(--nd-bg-2); --night-ink: var(--nd-ink); --night-muted: var(--nd-muted); --night-rule: var(--nd-rule);
   /* Two accents: --em pink marks emphasis (not clickable); --accent gold marks links and controls. */
-  --em: #e879f9;
-  --hi: #f6c343;
-  --hi-light: #f6c343;
-  --hi-text: #f6c343;
-  --bg: #05070b;
-  --ink: #f4f7fb;
-  --muted: #a6b2c4;
-  --accent: #f6c343;
-  --rule: #283244;
-  --panel: #0f141c;
-  --on-accent: #05070b;
+  --em: var(--nd-em);
+  --hi: var(--nd-link);
+  --hi-light: var(--nd-link);
+  --hi-text: var(--nd-link);
+  --bg: var(--nd-bg);
+  --ink: var(--nd-ink);
+  --muted: var(--nd-muted);
+  --accent: var(--nd-link);
+  --rule: var(--nd-rule);
+  --panel: var(--nd-panel);
+  --on-accent: var(--nd-bg);
   --shadow: 0 16px 40px rgba(0, 0, 0, .6);
   --icon-filter: invert(1) brightness(1.1);
-  --code-bg: #0a0f16;
-  --code-ink: #f4f7fb;
-  --code-comment: #7d8b9e;
-  --code-keyword: #ff8fb1;
-  --code-string: #9ed99b;
-  --code-number: #f6c343;
-  --code-name: #f4f7fb;
+  --code-bg: var(--nd-bg-2);
+  --code-ink: var(--nd-ink);
+  --code-comment: var(--nd-code-comment);
+  --code-keyword: var(--nd-code-keyword);
+  --code-string: var(--nd-code-string);
+  --code-number: var(--nd-code-number);
+  --code-name: var(--nd-ink);
 
-  --font: "NewCM Body", Georgia, "Times New Roman", serif;
-  --font-title: "NewCM Title", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font: var(--nd-font-body);
+  --font-title: var(--nd-font-title);
+  --font-mono: var(--nd-font-mono);
   --wrap: 1320px;
   --gutter: max(4vw, 20px);
   --radius: 4px;
@@ -484,3 +466,6 @@ ul.cv-item span { display: block; }
 .card.img .body { padding: 14px 16px 18px; }
 a.card:hover { text-decoration: none; border-color: var(--hi); }
 a.card:hover h3 { color: var(--hi-text); }
+
+/* Google embeds (calendar, sheet) have no dark mode: invert them, keeping hues. */
+iframe[src*="calendar.google.com"], iframe[src*="docs.google.com/spreadsheets"] { filter: invert(.9) hue-rotate(180deg); max-width: 100%; border-radius: var(--radius); }
