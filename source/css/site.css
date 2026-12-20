@@ -23,15 +23,15 @@
   color-scheme: dark;
   --night: #05070b; --night-2: #0a0f16; --night-ink: #f4f7fb; --night-muted: #a6b2c4; --night-rule: #283244;
   --gold: #f6c343; --blue: #2189db; --green: #2E7D5B;
-  /* Two accents: --em gold marks emphasis (not clickable); --accent pink marks links and controls. */
-  --em: #f6c343;
-  --hi: #e879f9;
-  --hi-light: #e879f9;
-  --hi-text: #e879f9;
+  /* Two accents: --em pink marks emphasis (not clickable); --accent gold marks links and controls. */
+  --em: #e879f9;
+  --hi: #f6c343;
+  --hi-light: #f6c343;
+  --hi-text: #f6c343;
   --bg: #05070b;
   --ink: #f4f7fb;
   --muted: #a6b2c4;
-  --accent: #e879f9;
+  --accent: #f6c343;
   --rule: #283244;
   --panel: #0f141c;
   --on-accent: #05070b;
@@ -59,6 +59,9 @@ html { font-size: 17px; -webkit-text-size-adjust: 100%; scroll-padding-top: 80px
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 2px; }
+main p a:not([class]), main li a:not([class]), main td a:not([class]) { text-decoration: underline; text-decoration-color: rgba(246, 195, 67, .45); text-underline-offset: 3px; }
+main p a:not([class]):hover, main li a:not([class]):hover, main td a:not([class]):hover { text-decoration-color: currentColor; }
+main .doc-nav li a:not([class]), main .doc-nav li a:not([class]):hover { text-decoration: none; }
 img { max-width: 100%; }
 h1, h2, h3, h4, h5, h6 { font-family: var(--font-title); font-weight: 700; line-height: 1.2; margin: 1.4em 0 .5em; color: var(--ink); }
 h1 { font-size: 2.4rem; }
