@@ -29,9 +29,6 @@
     <link rel="preload" href="{{g.static('/source/fonts/newcm/NewCM10-Book.woff2').url.path}}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{stylesheet}}" />
     {% if doc and doc.url and doc.url.path == '/' %}
-    <link rel="preconnect" href="https://www.youtube.com">
-    <link rel="preconnect" href="https://i.ytimg.com">
-    <link rel="preconnect" href="https://www.google.com">
     <link rel="preload" as="image" href="{{g.static('/source/images/home/hero-poster.jpg').url.path}}">
     {% endif %}
     {% if env.name == 'prod' %}

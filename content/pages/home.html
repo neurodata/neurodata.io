@@ -4,10 +4,11 @@ $path: /
 
 $hidden: true
 
-# Hero video: NeuroData's "Zooming in on Connectomics" (YouTube), muted, from 0:08
-# (Bobby Kasthuri is out of frame from there). Used with permission.
+# Hero video: NeuroData's "Zooming in on Connectomics" (our own upload,
+# youtube.com/watch?v=1aVNRZtxeIU), cut from 0:08 to the end, silent, and
+# self-hosted at source/video/hero-zooming-in-on-connectomics.mp4 so it plays
+# at once. The "watch the full video" link goes to YouTube.
 hero_video_id: 1aVNRZtxeIU
-hero_video_start: 8
 
 projects:
   - name: connectomes
@@ -72,9 +73,11 @@ packages:
 <div class="home">
 
 <section class="hero">
-  <div class="yt" aria-hidden="true"><iframe id="yt-player" title="Zooming in on Connectomics (background video)" tabindex="-1"
-    src="https://www.youtube.com/embed/{{doc.hero_video_id}}?autoplay=1&amp;mute=1&amp;controls=0&amp;start={{doc.hero_video_start}}&amp;playsinline=1&amp;rel=0&amp;iv_load_policy=3&amp;disablekb=1&amp;fs=0&amp;enablejsapi=1"
-    allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"
+    poster="{{g.static('/source/images/home/hero-poster.jpg').url.path}}">
+    <source src="{{g.static('/source/video/hero-zooming-in-on-connectomics.webm').url.path}}" type="video/webm">
+    <source src="{{g.static('/source/video/hero-zooming-in-on-connectomics.mp4').url.path}}" type="video/mp4">
+  </video>
   <div class="wrap">
     <h1>understand and improve <span>natural</span> and <span>artificial</span> intelligence worldwide.</h1>
   </div>
@@ -155,32 +158,3 @@ packages:
 
 </div>
 
-<script>
-/* Hero video: a plain YouTube iframe with autoplay=1&mute=1 in its URL, so it
-   starts muted from the first frame (the form browsers allow to autoplay).
-   The IFrame API
-   attaches afterwards only to jump back to START at the end (a plain YouTube
-   loop restarts at 0:00). If playback never starts (autoplay blocked), clicks
-   reach YouTube's play button after 4 s. */
-(function () {
-  var START = {{doc.hero_video_start}}, box = document.querySelector('.home .hero .yt');
-  /* If the API never reports PLAYING (blocked script), show the player anyway. */
-  setTimeout(function () { box.classList.add('on'); }, 6000);
-  window.onYouTubeIframeAPIReady = function () {
-    new YT.Player('yt-player', { events: {
-      onReady: function (e) {
-        e.target.mute(); e.target.playVideo();
-        setTimeout(function () {
-          var st = e.target.getPlayerState();
-          if (st === YT.PlayerState.UNSTARTED || st === YT.PlayerState.CUED) box.classList.add('clickable');
-        }, 4000);
-      },
-      onStateChange: function (e) {
-        if (e.data === YT.PlayerState.PLAYING) { box.classList.add('on'); box.classList.remove('clickable'); }
-        if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(START, true); e.target.playVideo(); }
-      }
-    }});
-  };
-  var t = document.createElement('script'); t.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(t);
-})();
-</script>
