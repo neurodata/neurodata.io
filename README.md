@@ -18,10 +18,10 @@ curl https://install.grow.io | bash
 or (from a virtual environment)
 
 ```sh
-pip install grow
+pip install grow==2.6.0 bibtexparser==1.2.0
 ```
 
-Note that grow does not yet support Python 3.
+Grow 2.x requires Python 3.10 or newer; the deploy build uses Python 3.12 and `grow==2.6.0`.
 
 ## Running the development server
 

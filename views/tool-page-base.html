@@ -1,44 +1,45 @@
-{% set stylesheet=g.static('/source/css/tool-page.4.css').url.path %}
-{% include 'partials/base_head_partial.html' %}
+{% extends "/views/base.html" %}
 
-<body>
-    {% include 'partials/tool-page-nav.html' %}
-
-    <div class="main">
-        <h2>
-        {% if doc.github %}
-            <a href="https://github.com/{{doc.github}}">
-                {{doc.title}}
-            </a>
-        {% else %}
-            {{doc.title}}
-        {% endif %}
-        </h2>
-
-        <div class="detail">
-            {% for item in doc.details %}
-                <p>{{item|render|safe}}</p>
-            {% endfor %}
-        </div>
-
-        {% if doc.manuscripts %}
-            <div class="pubs">
-                <h6>Publications</h6>
-                {% set pubs = doc.manuscripts %}
-                {% set index_items = true %}
-                {% set PUBS = 'content/bibs/pubs.bib' %}
-                {% include 'partials/ross_pub_list.html' %}
-            </div>
-        {% endif %}
-
-        {% if doc.github %}
-        <p class="center">
-            <a href="https://github.com/{{doc.github}}" class="button" id="banner-btn">
-                Get
-                <span>{{doc.slug}}</span>
-            </a>
-        </p>
-        {% endif %}
+{% block main %}
+<div class="tool-page">
+  <div class="header">
+    <div class="crumbs"><a href="/code/">Code</a> / {{doc.title}}</div>
+    <h2>
+    {% if doc.github %}<a href="https://github.com/{{doc.github}}">{{doc.title}}</a>{% else %}{{doc.title}}{% endif %}
+    </h2>
+    {% if doc.heading %}<p>{{doc.heading}}</p>{% endif %}
+    <div class="tool-links">
+      {% if doc.slides %}{% for slide in doc.slides if slide.header %}<a class="btn" href="{{slide.link}}">Slides</a>{% endfor %}{% endif %}
+      {% if doc.docs %}<a class="btn" href="{{doc.docs.path or doc.docs}}">Docs</a>{% endif %}
+      {% if doc.installation %}<a class="btn" href="{{doc.installation}}">Install</a>{% endif %}
+      {% if doc.examples %}<a class="btn" href="{{doc.examples}}">Examples</a>{% endif %}
+      {% if doc.github %}<a class="btn" href="https://github.com/{{doc.github}}">GitHub</a>{% endif %}
     </div>
-</body>
-</html>
+  </div>
+
+  <div class="detail-wrap">
+    <div class="detail">
+      {% for item in doc.details %}
+        <p>{{item|render|safe}}</p>
+      {% endfor %}
+      {% if not doc.details and doc.description %}<p>{{doc.description|safe}}</p>{% endif %}
+    </div>
+
+    {% if doc.manuscripts %}
+      <div class="pubs list_pubs">
+        <h6>Publications</h6>
+        {% set pubs = doc.manuscripts %}
+        {% set index_items = true %}
+        {% set PUBS = 'content/bibs/pubs.bib' %}
+        {% include 'partials/ross_pub_list.html' %}
+      </div>
+    {% endif %}
+
+    {% if doc.github %}
+    <p style="margin-top: 24px">
+      <a href="https://github.com/{{doc.github}}" class="btn primary" id="banner-btn">Get {{doc.slug}}</a>
+    </p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

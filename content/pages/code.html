@@ -1,75 +1,218 @@
 ---
-$title@: Code 
+$title@: Code
 $order: 3
-view: /views/research.html
+view: /views/base.html
 
+# Last commit to the default branch / latest PyPI release, checked 2026-12-17
+# (prolearn checked 2026-12-18). Update these by hand.
+active:
+  - id: hyppo
+    name: hyppo
+    desc: Multivariate hypothesis testing, including Multiscale Graph Correlation (MGC).
+    github: https://github.com/neurodata/hyppo
+    docs: https://hyppo.neurodata.io/
+    page: /testing/
+    commit: 2026-08-24
+    release: 0.5.2 (2025-05)
+    install: pip install hyppo
+  - id: graspologic
+    name: graspologic
+    desc: Graph statistics. Co-developed with Microsoft Research.
+    github: https://github.com/graspologic-org/graspologic
+    docs: https://graspologic-org.github.io/graspologic/
+    page: /graphs/
+    commit: 2026-06-18
+    release: 3.4.5.dev2 (2025-11)
+    install: pip install graspologic
+  - id: treeple
+    name: treeple
+    desc: scikit-learn-compatible oblique and honest decision trees and forests. Supersedes SPORF.
+    github: https://github.com/neurodata/treeple
+    docs: https://treeple.ai
+    commit: 2025-02-25
+    release: 0.10.3 (2025-03)
+    install: pip install treeple
+  - id: autogmm
+    name: AutoGMM
+    desc: Automatic Gaussian mixture modeling.
+    github: https://github.com/neurodata/autogmm
+    pypi: https://pypi.org/project/autogmm/
+    commit: 2025-09-13
+    release: 0.1.0
+    install: pip install autogmm
+  - id: prolearn
+    name: prolearn
+    desc: Prospective learning, supervised learning for a process that changes over time, scored on its future. Early development; the API may change.
+    github: https://github.com/neurodata/prolearn
+    docs: https://docs.neurodata.io/prolearn/
+    commit: 2026-12-16
+    release: 0.1.0.dev0 (2026-11)
+    install: pip install "prolearn[torch] @ git+https://github.com/neurodata/prolearn"
+
+stable:
+  - name: brainlit
+    desc: Method container for computational neuroscience on brains.
+    link: https://github.com/neurodata/brainlit
+    commit: 2024-04
+    release: 0.3.6 (2023-05)
+  - name: m2g
+    desc: MRI to graphs. Estimates connectomes from diffusion MRI, reliably and at scale.
+    link: https://github.com/neurodata/m2g
+    page: /m2g/
+    commit: 2024-04
+    release: 0.3.0 (2020-02)
+  - name: neuroparc
+    desc: Parcellations, templates, masks, and transforms to and from MNI152NLin6 space.
+    link: https://github.com/neurodata/neuroparc
+    commit: 2023-02
+    release: ""
+  - name: SDTF
+    desc: Streaming decision trees and forests.
+    link: https://github.com/neurodata/SDTF
+    page: /sdtf/
+    commit: 2024-04
+    release: ""
+
+contributions:
+  - project: SciPy
+    link: https://scipy.org/
+    items:
+      - text: Multiscale Graph Correlation (MGC) test, developed in the lab
+        where: scipy.stats.multiscale_graphcorr
+        href: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.multiscale_graphcorr.html
+      - text: FAQ, a state-of-the-art algorithm for the quadratic assignment problem
+        where: scipy.optimize.quadratic_assignment
+        href: https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.quadratic_assignment.html
+  - project: YDF (google/yggdrasil-decision-forests)
+    link: https://github.com/google/yggdrasil-decision-forests
+    items:
+      - text: Honest trees
+        where: "PR #216, merged 2026-05"
+        href: https://github.com/google/yggdrasil-decision-forests/pull/216
+      - text: Faster sparse-oblique splits (Ariel Lubonja)
+        where: ""
+        href: ""
+  - project: Neuroglancer (google)
+    link: https://github.com/google/neuroglancer
+    items:
+      - text: Multispectral support, to enable light-microscopy data
+  - project: CloudVolume (seung-lab)
+    link: https://github.com/seung-lab/cloud-volume
+    items:
+      - text: Support for additional file types
+  - project: igraph
+    link: https://igraph.org/
+    items:
+      - text: Spectral clustering
+  - project: C-PAC (FCP-INDI)
+    link: https://fcp-indi.github.io/
+    items:
+      - text: Streamlined reproducible pipeline
+  - project: render (saalfeldlab)
+    link: https://github.com/saalfeldlab/render
+    items:
+      - text: Cloud support
+  - project: pyts
+    link: https://pyts.readthedocs.io/en/stable/generated/pyts.transformation.BOSS.html
+    items:
+      - text: Core functionality of the BOSS transformation
+
+# Tool pages shown in Active/Stable instead of Archived
+promoted: [testing, graphs, m2g, sdtf]
+
+other_archived:
+  - name: Neurodata Notebooks
+    link: https://docs.neurodata.io/notebooks/
+    desc: Jupyter Notebooks made by NeuroData lab members.
+  - name: CloudReg
+    link: https://cloudreg.neurodata.io/
+    desc: Non-linear affine and deformable image registration.
+  - name: ProgLearn
+    link: https://proglearn.neurodata.io/
+    desc: Representation ensembling algorithms for synergistic lifelong learning.
 ---
-{% if false %}
-<div class="header tools">
-    <h2>{{doc.title}}</h2>
-</div>
-{% endif %}
+<div class="code-page">
+  <div class="header">
+    <span class="kicker">Code</span>
+    <h2>Open-source software</h2>
+    <p>Statistical machine learning packages built and maintained by NeuroData, and our contributions to open-source projects we depend on.</p>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#active">Active</a><a href="#stable">Stable</a><a href="#contributions">Contributions</a><a href="#archived">Archived</a>
+    </nav>
+  </div>
 
-<div class="tools-page">
-    <div class="group">
-        <h3>Featured</h3>
-        <ul>
-            <li><h6><a href="https://docs.neurodata.io/notebooks/">Neurodata Notebooks</a></h6>
-            <p>Jupyter Notebooks made by Neurodata lab members.</p>
-            </li>
-            {% for item in g.docs('tools') if item.featured %}
-                <li><h6><a href="{{item.url.path}}">{{item.name}} ({{item.heading}})</a></h6>
-                <p>{{item.description}}</p>
-                </li>
-            {% endfor %}
-            <li><h6><a href="https://cloudreg.neurodata.io/">CloudReg (Image registration)</a></h6>
-            <p>Performs non-linear affine and deformable image registration</p></li>
-            <li><h6><a href="https://proglearn.neurodata.io/">ProgLearn (Representation Ensembling)</a></h6>
-            <p>Implements and explores representation ensembling algorithms for synergistic lifelong learning</p></li>
-        </ul>
+  <section class="band" id="active">
+    <div class="wrap">
+      <div class="sec-head"><h2>Active</h2><span class="note">Last commit to default branch &middot; latest PyPI release, checked 2026-12-17</span></div>
+      <div class="grid g2">
+        {%- for p in doc.active %}
+        <div class="card" id="{{p.id}}">
+          <h3>{{p.name}}</h3>
+          <p>{{p.desc}}</p>
+          <div class="meta"><span class="chip">last commit {{p.commit}}</span><span class="chip">PyPI {{p.release}}</span></div>
+          <div class="links">
+            <a href="{{p.github}}" target="_blank" rel="noopener">GitHub</a>
+            {% if p.docs %}<a href="{{p.docs}}" target="_blank" rel="noopener">Docs</a>{% endif %}
+            {% if p.pypi %}<a href="{{p.pypi}}" target="_blank" rel="noopener">PyPI</a>{% endif %}
+            {% if p.page %}<a href="{{p.page}}">Overview</a>{% endif %}
+            <code>{{p.install}}</code>
+          </div>
+        </div>
+        {%- endfor %}
+      </div>
     </div>
+  </section>
 
-    <div class="group">
-        <h3>Open-Source Contributions</h3>
-        <ul>
-            <li><h6><a href="https://docs.scipy.org/doc/scipy/">SciPy</a></h6>
-                <p><a href="https://docs.scipy.org/doc/scipy/reference/reference/generated/scipy.optimize.quadratic_assignment.html">quadratic_assignment()</a>:
-                    added FAQ, state of the art algorithm for solving quadratic assignment problem.</p>
+  <section class="band alt" id="stable">
+    <div class="wrap">
+      <div class="sec-head"><h2>Stable</h2><span class="note">Working, low activity</span></div>
+      <div class="table-wrap"><table>
+        <tr><th>Package</th><th>Purpose</th><th>Last commit</th><th>Latest release</th></tr>
+        {%- for p in doc.stable %}
+        <tr>
+          <td><a href="{{p.link}}" target="_blank" rel="noopener">{{p.name}}</a>{% if p.page %} &middot; <a href="{{p.page}}">overview</a>{% endif %}</td>
+          <td>{{p.desc}}</td>
+          <td class="mono">{{p.commit}}</td>
+          <td class="mono">{{p.release or 'none'}}</td>
+        </tr>
+        {%- endfor %}
+      </table></div>
+    </div>
+  </section>
 
-                <p><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.multiscale_graphcorr.html">multiscale_graphcorr()</a>:
-                    added mgc, a state of the art method for hypothesis testing we developed in the lab.</p>
-            </li>
-            <li><h6><a href="https://igraph.org/">igraph</a></h6>
-                <p> Added spectral clustering functionality</p>
-            </li>
-            <li><h6><a href="https://github.com/seung-lab/cloud-volume">cloud-volume</a></h6>
-                <p>Added support for additional file types</p>
-            </li>
-            <li><h6><a href="https://fcp-indi.github.io/">C-PAC</a></h6>
-                <p>Added streamlined reproducible pipeline</p>
-            </li>
-            <li><h6><a href="https://github.com/google/neuroglancer">neuroglancer</a></h6>
-                <p>Added multispectral support to enable light microscopy data use</p>
-            </li>
-            <li><h6><a href="https://github.com/saalfeldlab/render">render</a></h6>
-                <p>Added cloud support</p>
-            </li>
-            <li><h6><a href="https://pyts.readthedocs.io/en/stable/generated/pyts.transformation.BOSS.html">boss</a></h6>
-                <p>Developed core functionality</p>
-            </li>
-        </ul>
+  <section class="band" id="contributions">
+    <div class="wrap">
+      <div class="sec-head"><h2>Contributions</h2><span class="note">Lab work merged into other open-source projects</span></div>
+      <div class="table-wrap"><table>
+        <tr><th>Project</th><th>Contribution</th><th>Where</th></tr>
+        {%- for c in doc.contributions %}
+          {%- for it in c['items'] %}
+          <tr>
+            <td>{% if loop.first %}<a href="{{c.link}}" target="_blank" rel="noopener">{{c.project}}</a>{% endif %}</td>
+            <td>{{it.text}}</td>
+            <td class="mono">{% if it.href %}<a href="{{it.href}}" target="_blank" rel="noopener">{{it.where}}</a>{% else %}{{it.where}}{% endif %}</td>
+          </tr>
+          {%- endfor %}
+        {%- endfor %}
+      </table></div>
     </div>
-    
-    <div class="group">
-        <h3>Others</h3>
-        {% for item in g.docs('tools', order_by='name')|sort(attribute='name', case_sensitive=false) if not item.featured and not item.hide %}
-            {% include 'partials/tools_detail_list.html'%}
-        {% endfor %}
-    </div>
+  </section>
 
-    <div class="footer">
-        <ul>
-        <li>We would like to thank <a href="https://netlify.com">Netlify</a> for graciously hosting our docs</li>
-        </ul>
+  <section class="band alt" id="archived">
+    <div class="wrap">
+      <div class="sec-head"><h2>Archived</h2><span class="note">No longer maintained. Pages kept at their original URLs.</span></div>
+      <div class="tool-categories-flex"><div class="group">
+        {%- for item in g.docs('tools')|sort(attribute='name', case_sensitive=false) if item.base not in doc.promoted %}
+          {% include 'partials/tools_detail_list.html' %}
+        {%- endfor %}
+      </div></div>
+      <h3 style="margin-top: 32px">Other earlier projects</h3>
+      <div class="archived">
+        {%- for item in doc.other_archived %}
+        <div><a href="{{item.link}}" target="_blank" rel="noopener">{{item.name}}</a><p>{{item.desc}}</p></div>
+        {%- endfor %}
+      </div>
+      <p class="note" style="margin-top: 24px">We thank <a href="https://netlify.com">Netlify</a> for hosting our docs.</p>
     </div>
+  </section>
 </div>

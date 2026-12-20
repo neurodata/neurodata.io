@@ -1,154 +1,114 @@
 {% extends "/views/base.html" %}
 
 {% block main %}
+{%- set first_viz = (doc.data|selectattr('viz')|first) if doc.data else none -%}
+{%- set has_tools = (doc.tools is defined and doc.tools) or (doc.analyses is defined and doc.analyses) -%}
 
-<div class="header detail" 
-{% if doc.hero %}
-    style="background: linear-gradient(rgba(0, 0, 0, 0.5),rgba(0, 0, 0, 0.5)), url('{{g.static("/source/images/data/" + doc.hero).url.path}}')no-repeat center center; background-size: cover;"
-{% endif %}
->
-    <h2>{{doc.title}}</h2>
-    {% if doc.description is not none %}
-        <p>{{doc.description}}</p>
+<div class="ds-head"><div class="ds-hero">
+  <div>
+    <div class="crumbs"><a href="/project/ocp/#data">Data</a> / <a href="/project/ocp/#data">Datasets</a> / {{doc.title}}</div>
+    {% if doc.data_types %}<p style="margin: 14px 0 0"><span class="chip">{{doc.data_types}}</span></p>{% endif %}
+    <h1>{{doc.title}}</h1>
+    {% if doc.description %}<p class="lede">{{doc.description}}</p>{% endif %}
+    {% if doc.long_description %}
+      <div class="hidden long">{{doc.long_description|safe}}</div>
     {% endif %}
-    {% if doc.long_description is not none %}
-        <p class="hidden">{{doc.long_description|safe}}</p>
-        <a href="#" class="button expand">Learn More</a>
-    {% endif %}
-</div>
+    <div class="btns">
+      {% if first_viz %}<a class="btn primary" href="{{first_viz.viz}}" target="_blank" rel="noopener">Open in Neuroglancer</a>{% endif %}
+      {% if doc.long_description %}<a href="#" class="button expand">Learn more</a>{% endif %}
+      <a class="btn" href="{{g.url('/content/guides/download.md').path}}">Access guide</a>
+    </div>
+  </div>
+  {% if doc.hero %}
+  <figure><img src="{{g.static('/source/images/data/' + doc.hero).url.path}}" alt="{{doc.title}}"></figure>
+  {% elif doc.thumb %}
+  <figure><img src="{{g.static('/source/images/data/' + doc.thumb).url.path}}" alt="{{doc.title}}"></figure>
+  {% endif %}
+</div></div>
 
-<div class="doc-nav">
-    <ul>
-        <li><a href="{{g.url('/content/projects/ocp.yaml').path}}#about"><h5>About</h5></a></li>
-        <li><a href="{{g.url('/content/projects/ocp.yaml').path}}#data"><h5>Data</h5></a></li>
-        <li><a href="{{g.url('/content/guides/overview.html').path}}"><h5>Docs</h5></a></li>
-        <li><a href="{{g.url('/content/projects/ocp.yaml').path}}#publications"><h5>Publications</h5></a></li>
-        <li><a href="{{g.url('/content/projects/ocp.yaml').path}}#people"><h5>People</h5></a></li>
-        <li><a href="{{g.url('/content/projects/ocp.yaml').path}}#funding"><h5>Funding</h5></a></li>
-    </ul>
-    <select onChange="window.location.href=this.value">
-        <option selected="selected">Jump to:</option>
-        <option value="{{g.url('/content/projects/ocp.yaml').path}}#about">About</option>
-        <option value="{{g.url('/content/projects/ocp.yaml').path}}#data">Data</option>
-        <option value="{{g.url('/content/guides/overview.html').path}}">Docs</option>
-        <option value="{{g.url('/content/projects/ocp.yaml').path}}#publications">Publications</option>
-        <option value="{{g.url('/content/projects/ocp.yaml').path}}#people">People</option>
-        <option value="{{g.url('/content/projects/ocp.yaml').path}}#funding">Funding</option>
-    </select>
-</div>
+<div class="ds-body">
+<div class="ds-layout">
+  <nav class="ds-toc" aria-label="On this page">
+    <a href="#data">Data</a>
+    {% if has_tools %}<a href="#tools">Tools</a>{% endif %}
+    {% if doc.publications %}<a href="#publications">Publications</a>{% endif %}
+    <a href="#notice">Access &amp; license</a>
+    <a href="{{g.url('/content/projects/ocp.yaml').path}}#data">All datasets</a>
+    <a href="{{g.url('/content/guides/overview.html').path}}">Docs</a>
+    <a href="{{g.url('/content/projects/ocp.yaml').path}}#about">About the project</a>
+    <a href="{{g.url('/content/projects/ocp.yaml').path}}#people">People</a>
+    <a href="{{g.url('/content/projects/ocp.yaml').path}}#funding">Funding</a>
+  </nav>
 
-<div class="detail-wrap">
-    <div class="props">
-        <div class="col">
-            <h4 class="title">Data</h4>
-            {% for item in doc.data %}
-                {% if item.name is not none %}
-                <div class="item">
-                    <h4>
-                        {% if item.url %}
-                        <a href="{{item.url}}" target="_blank" rel="noopener">{{ item.name }}</a>
-                        {% elif item.viz %}
-                        <a href="{{item.viz}}" target="_blank" rel="noopener">{{ item.name }}</a>
-                        {% else %}
-                        {{ item.name }}
-                        {% endif %}
-                    
-                        {% if item.viz %}
-                        <a href="{{item.viz}}" target="_blank" rel="noopener" class="tooltip" title="Viz">
-                            <img 
-                                class="viz-icon"
-                                src="{{g.static('/source/images/eye.svg').url.path}}"
-                                alt="Viz"
-                                height="22px"
-                                width="22px">
-                        </a>
-                        {% endif %}
-                        {% if item.layers %}
-                            <a 
-                                href="https://{{item.layers[0].bucket}}.s3.amazonaws.com/{{item.layers[0].path}}/info"
-                                target="_blank" 
-                                rel="noopener"
-                                class="tooltip"
-                                title="info"
-                            >
-                                <em style="font-family: 'Quadon Medium Italic'; font-size: 1.4rem; padding-left: 8px; color: white;">i</em>
-                            </a>
-                        {% endif %}
-                        {% if item.layers %}
-                            <a 
-                                href="https://{{item.layers[0].bucket}}.s3.amazonaws.com/{{item.layers[0].path}}/provenance"
-                                target="_blank" 
-                                rel="noopener"
-                                class="tooltip"
-                                title="provenance"
-                            >
-                                <img 
-                                    class="viz-icon"
-                                    src="{{g.static('/source/images/metadata.svg').url.path}}"
-                                    alt="Metadata"
-                                    height="22px"
-                                    width="22px"
-                                >
-                            </a>
-                        {% endif %}
-                    </h4>
-                    {% if item.description is not none %}
-                        <p>{{item.description}}</p>
-                    {% endif %}
-
-                    {% for layer in item.layers %}
-                        {% include "partials/cutout_example.html" %}
-                    {% endfor %}
-                </div>
-                {% endif %}
-            {% endfor %}
-        </div>
-
-        {% if doc.tools is defined and doc.tools or doc.analyses is defined and doc.analyses %}
-            <div class="col" id="tools">
-                <h4 class="title">Tools</h4>
-                <div class="tool-categories-flex">
-                    <div class="mobile-shuffle">
-                        <div class="group">
-                            {% if doc.tools %}
-                                {% for item in g.docs('tools', order_by='heading') if item.name in doc.tools %}
-                                    {% include 'partials/tools_detail_list.html'%} 
-                                {% endfor %}
-                            {% endif%}
-                            {% for item in doc.analyses %}
-                                {% include 'partials/tools_detail_list.html'%} 
-                            {% endfor %}
-                        </div>
-                    </div>
-                </div>
+  <div>
+    <section class="ds-section" id="data">
+      <h2>Data</h2>
+      {% for item in doc.data %}
+        {% if item.name is not none %}
+        <div class="vol">
+          <div class="vol-top">
+            <h3>
+              {% if item.url %}<a href="{{item.url}}" target="_blank" rel="noopener">{{item.name}}</a>
+              {% elif item.viz %}<a href="{{item.viz}}" target="_blank" rel="noopener">{{item.name}}</a>
+              {% else %}{{item.name}}{% endif %}
+            </h3>
+            <div class="vol-acts">
+              {% if item.viz %}<a href="{{item.viz}}" target="_blank" rel="noopener" title="View in Neuroglancer">View</a>{% endif %}
+              {% if item.layers %}
+                <a href="https://{{item.layers[0].bucket}}.s3.amazonaws.com/{{item.layers[0].path}}/info" target="_blank" rel="noopener" title="Volume metadata (info)">Info</a>
+                <a href="https://{{item.layers[0].bucket}}.s3.amazonaws.com/{{item.layers[0].path}}/provenance" target="_blank" rel="noopener" title="Provenance">Provenance</a>
+              {% endif %}
             </div>
-        {% endif %}
-
-        {% if doc.publications %}
-        <div class="col">
-            <h4 class="title">Publications</h4>
-            {% set pubs = doc.publications %}
-            {% set PUBS = 'content/bibs/pubs.bib' %}
-            {% include 'partials/ross_pub_list.html' %}
+          </div>
+          {% if item.description is not none %}<p>{{item.description}}</p>{% endif %}
+          {% for layer in item.layers %}
+            {% include "partials/cutout_example.html" %}
+          {% endfor %}
         </div>
         {% endif %}
+      {% endfor %}
+    </section>
 
-    </div>
+    {% if has_tools %}
+    <section class="ds-section" id="tools">
+      <h2>Tools</h2>
+      <div class="tool-categories-flex"><div class="mobile-shuffle"><div class="group">
+        {% if doc.tools %}
+          {% for item in g.docs('tools', order_by='heading') if item.name in doc.tools %}
+            {% include 'partials/tools_detail_list.html' %}
+          {% endfor %}
+        {% endif %}
+        {% for item in doc.analyses %}
+          {% include 'partials/tools_detail_list.html' %}
+        {% endfor %}
+      </div></div></div>
+    </section>
+    {% endif %}
 
-    <div id="notice">
-        <p>To access this data, please view the <a href="{{g.url('/content/guides/download.md').path}}">guide</a>.</p>
-        
-        <p>
-        {% if doc.license %}
-            Data on this page are licensed under <a href="{{doc.license.link}}" target="_blank" rel="noopener">{{doc.license.name}}</a>.
-        {% else %}
-            Data on this site are licensed under <a href="https://opendatacommons.org/licenses/by/1-0/" target="_blank" rel="noopener">ODC-By v1.0</a> license.
-        {% endif %}
-        </p>
-        {% if doc.doi %}
-            <p>Please use this DOI when citing this data: <a href="http://dx.doi.org/{{doc.doi}}">{{doc.doi}}</a></p>
-        {% endif %}
-    </div>
+    {% if doc.publications %}
+    <section class="ds-section list_pubs" id="publications">
+      <h2>Publications</h2>
+      {% set pubs = doc.publications %}
+      {% set PUBS = 'content/bibs/pubs.bib' %}
+      {% include 'partials/ross_pub_list.html' %}
+    </section>
+    {% endif %}
+  </div>
+</div>
+
+<div id="notice">
+  <p>To access this data, please view the <a href="{{g.url('/content/guides/download.md').path}}">guide</a>.</p>
+  <p>
+  {% if doc.license %}
+    Data on this page are licensed under <a href="{{doc.license.link}}" target="_blank" rel="noopener">{{doc.license.name}}</a>.
+  {% else %}
+    Data on this site are licensed under <a href="https://opendatacommons.org/licenses/by/1-0/" target="_blank" rel="noopener">ODC-By v1.0</a> license.
+  {% endif %}
+  </p>
+  {% if doc.doi %}
+    <p>Please use this DOI when citing this data: <a href="http://dx.doi.org/{{doc.doi}}">{{doc.doi}}</a></p>
+  {% endif %}
+</div>
 </div>
 
 {% endblock %}

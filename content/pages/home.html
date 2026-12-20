@@ -4,44 +4,157 @@ $path: /
 
 $hidden: true
 
----
+# Hero video: NeuroData's "Zooming in on Connectomics" (our own upload,
+# youtube.com/watch?v=1aVNRZtxeIU), cut from 0:08 to the end, silent, and
+# self-hosted at source/video/hero-zooming-in-on-connectomics.mp4 so it plays
+# at once. The "watch the full video" link goes to YouTube.
+hero_video_id: 1aVNRZtxeIU
 
-<div class="video">
-  {% if false %}
-  <video autoplay muted preload loop playsinline id="video">
-    <!-- <source src="static/video/NeurodataIntroVideo_h265.mp4" type='video/mp4; codecs="hevc"' /> -->
-    <source src="{{g.static('/source/video/NeurodataIntroVideo_h264.mp4').url.path}}" type='video/mp4' />
-    <source src="{{g.static('/source/video/NeurodataIntroVideo_vp9.webm').url.path}}" type='video/webm; codecs="vp9"' />
-    <source src="{{g.static('/source/video/NeurodataIntroVideo_vp8.webm').url.path}}" type='video/webm; codecs="vp8"' />
+projects:
+  - name: connectomes
+    href: /project/connectomes/
+    img: data/kasthuri11thumb.jpg
+    text: Animal connectomes produced from data across many labs, model species, and imaging modalities.
+  - name: synaptomes
+    href: /project/synaptomes/
+    img: data/collman15.jpg
+    text: Tools to visualize, detect, and label synapses, the principal signaling components of brain circuitry.
+  - name: claritomes
+    href: /project/claritomes/
+    img: data/deisseroth_thumb.jpg
+    text: "With Karl Deisseroth's lab: software to analyze CLARITY imaging, from registration to fiber tracking."
+  - name: zebromes
+    href: /project/zebromes/
+    img: data/hildebrand16_thumb.jpg
+    text: "With Florian Engert's lab: an open-source atlas of the larval zebrafish brain, from synapses to behavior."
+  - name: mri
+    href: /mri/
+    img: home/1.jpg
+    text: Reliable human connectomes at scale, produced with the m2g pipeline from diffusion and functional MRI.
+
+featured_dataset: kasthuri15
+featured_datasets: [bock11, allen_atlas, tobin17, weiler14, lee16, bhatla15]
+
+packages:
+  - name: hyppo
+    id: hyppo
+    text: Multivariate hypothesis testing, including Multiscale Graph Correlation.
+    install: pip install hyppo
+  - name: graspologic
+    id: graspologic
+    text: Graph statistics, co-developed with Microsoft Research.
+    install: pip install graspologic
+  - name: treeple
+    id: treeple
+    text: scikit-learn-compatible oblique and honest decision forests.
+    install: pip install treeple
+  - name: prolearn
+    id: prolearn
+    text: "Prospective learning: supervised learning scored on the future."
+    install: early development
+---
+{#- Sections follow the top-menu order: Research, Data, Code, People, About. -#}
+{%- set BIB = 'content/bibs/pubs.bib'|load_bibtex -%}
+{#- Papers = every lab publication in pubs.bib: journal, conference, preprint
+    (in-review), technical report, book, and other (reviews, opinions, reports).
+    Excludes 'omit' (other labs' papers cited on dataset pages) and 'abspos'
+    (conference abstracts and posters). -#}
+{%- set n_papers = BIB|selectattr('keywords', 'in', ['peer-reviewed', 'conference', 'in-review', 'tech', 'book', 'other'])|list|length -%}
+{%- set recent = BIB|selectattr('keywords', 'in', ['peer-reviewed', 'conference', 'in-review'])|sort(attribute='year', reverse=true)|list -%}
+{%- set n_data = (g.docs('data')|length) + (g.docs('mri_diffusion')|length) + (g.docs('mri_functional')|length) -%}
+{%- set fd = g.doc('/content/data/' ~ doc.featured_dataset ~ '.yaml') -%}
+{#- Open source code = everything listed on the Code page: Active + Stable +
+    Contributions (one per outside project) + Archived (tool pages not promoted,
+    plus other earlier projects). Updates when the Code page changes. -#}
+{%- set code = g.doc('/content/pages/code.html') -%}
+{%- set n_archived = g.docs('tools')|rejectattr('base', 'in', code.promoted)|list|length -%}
+{%- set n_code = (code.active|length) + (code.stable|length) + (code.contributions|length) + n_archived + (code.other_archived|length) -%}
+
+<div class="home">
+
+<section class="hero">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"
+    poster="{{g.static('/source/images/home/hero-poster.jpg').url.path}}">
+    <source src="{{g.static('/source/video/hero-zooming-in-on-connectomics.webm').url.path}}" type="video/webm">
+    <source src="{{g.static('/source/video/hero-zooming-in-on-connectomics.mp4').url.path}}" type="video/mp4">
   </video>
-  <div class="copy">
-    <h2>Enabling Terascale Neuroscience</h2>
-    <a href="#" class="button expand">WHY NEURODATA?</a>
-    <p class="hidden">The revolution in neuroscientific data acquisition is creating an analysis challenge. We leverage cloud-computing technologies to enable large-scale neurodata storing, exploring, analyzing, and modeling, empowering scientists globally to generate and test theories of brain function and dysfunction.</p>
+  <div class="wrap">
+    <h1>understand and improve <span>natural</span> and <span>artificial</span> intelligence worldwide.</h1>
   </div>
-  {% endif %}
-  <div class="home-parts">
-    <div class="home-part">
-      <h2>Neurodata</h2>
-      <p>Understand and improve animal and machine learning worldwide.</p>
-    </div>
-    <div class="home-part">
-      <img src="{{g.static('/source/images/home/1.jpg').url.path}}" alt="Code background" />
-      <h2>Code</h2>
-      <p>(open source)</p>
-      <a class="link-full" href="{{g.url('/content/pages/code.html').path}}"></a>
-    </div>
-    <div class="home-part">
-      <img src="{{g.static('/source/images/home/2.jpg').url.path}}" alt="Data background" />
-      <h2>Data</h2>
-      <p>(open access)</p>
-      <a class="link-full" href="{{g.url('/content/projects/ocp.yaml').path}}"></a>
-    </div>
-    <div class="home-part">
-      <img src="{{g.static('/source/images/home/3.jpg').url.path}}" alt="Publications background" />
-      <h2>Publications</h2>
-      <p>(open access)</p>
-      <a class="link-full" href="{{g.url('/content/pages/research.html').path}}"></a>
+  <a class="watch" href="https://www.youtube.com/watch?v={{doc.hero_video_id}}" target="_blank" rel="noopener">watch the full video &rarr;</a>
+</section>
+
+<section class="dark approach"><div class="wrap">
+  <div>
+    <h2><span>open</span> access. <span>open</span> data. <span>open</span> source.</h2>
+    <p class="lead">We design, build, study, and apply statistical machine learning and big data science techniques.</p>
+    <p>Our central motivation is to understand natural and artificial intelligence, and in particular how learning and memory arises in such systems. We collaborate with experimental neuroscientists at every scale, and release the data and tools we build as free and open resources.</p>
+    <div class="stats">
+      <div><b>{{n_papers}}</b><span>open access papers</span></div>
+      <div><b>{{n_data}}</b><span>open data</span></div>
+      <div><b>{{n_code}}</b><span>open source code</span></div>
     </div>
   </div>
+  <figure><img src="{{g.static('/source/images/data/kasthuri11.jpg').url.path}}" alt=""></figure>
+</div></section>
+
+<section class="dark research" id="research"><div class="wrap">
+  <div class="sechead"><h2 class="sec">explore our <span>projects</span></h2></div>
+  <div class="proj">
+    {%- for p in doc.projects %}
+    <a href="{{p.href}}"><img src="{{g.static('/source/images/' ~ p.img).url.path}}" alt="" loading="lazy"><div><h3>{{p.name}}</h3><p>{{p.text}}</p></div></a>
+    {%- endfor %}
+  </div>
+</div></section>
+
+<section class="feature">
+  <div class="bg" style="background-image: url('{{g.static('/source/images/data/' ~ fd.hero).url.path}}')"></div>
+  <div class="wrap"><a class="card" href="{{fd.url.path}}">
+    <div class="txt">
+      <span class="kicker">featured dataset</span>
+      <h3>Saturated reconstruction of a volume of neocortex</h3>
+      <p>{{fd.description}}</p>
+      <span class="more"><i>&rarr;</i>explore the data</span>
+    </div>
+    <img src="{{g.static('/source/images/data/' ~ fd.hero).url.path}}" alt="">
+  </a></div>
+</section>
+
+<section class="paper" id="data"><div class="wrap">
+  <div class="sechead"><h2 class="sec">featured <span>datasets</span></h2><a class="all" href="/project/ocp/#data">all datasets &rarr;</a></div>
+  <div class="cards">
+    {%- for base in doc.featured_datasets %}
+    {%- set d = g.doc('/content/data/' ~ base ~ '.yaml') %}
+    {%- set ns = namespace(blurb=d.description) %}
+    {%- if not ns.blurb and d.publications %}{% for item in BIB if item.ID == d.publications[0] %}{% set ns.blurb = item|print_title %}{% endfor %}{% endif %}
+    <a href="{{d.url.path}}"><img src="{{g.static('/source/images/data/' ~ d.thumb).url.path}}" alt="" loading="lazy"><h3>{{d.title}}</h3><p>{{ns.blurb|render|safe}}</p></a>
+    {%- endfor %}
+  </div>
+
+  <div class="pubs">
+    <div class="sechead"><h2 class="sec">recent <span>publications</span></h2><a class="all" href="/research/peer-reviewed/">all research &rarr;</a></div>
+    {%- for item in recent[0:4] %}
+    <a class="pub" href="{% if item.doi or item.url or item.arxivid %}{{item|print_link}}{% elif item.keywords == 'in-review' %}/research/preprints/{% elif item.keywords == 'conference' %}/research/conf/{% else %}/research/peer-reviewed/{% endif %}"{% if item.doi or item.url or item.arxivid %} target="_blank" rel="noopener"{% endif %}><span class="y">{{item.year}}</span><span class="t">{{item|print_title|render|safe}}</span><span class="v">{{item|print_venue}}</span></a>
+    {%- endfor %}
+  </div>
+
+  <div class="code-pk">
+    <div class="sechead"><h2 class="sec">featured <span>code</span></h2><a class="all" href="/code/">all code &rarr;</a></div>
+    <div class="pk">
+      {%- for p in doc.packages %}
+      <a href="/code/#{{p.id}}"><h3>{{p.name}}</h3><p>{{p.text}}</p><code>{{p.install}}</code></a>
+      {%- endfor %}
+    </div>
+  </div>
+
+  <div class="jump"><a href="/research/talks/"><i>&rarr;</i>talks &amp; posters</a><a href="/help/overview/"><i>&rarr;</i>data guides</a><a href="/mri/"><i>&rarr;</i>mri connectomes</a></div>
+</div></section>
+
+<section class="blocks">
+  <a class="b1" href="/about/team/"><h3>people</h3><p>Faculty, staff, students, and alumni, and the agreements we work by.</p></a>
+  <a class="b2" href="/about/"><h3>about</h3><p>Our mission and philosophy, funding, awards, press, and events.</p></a>
+  <a class="b3" href="/join/"><h3>join</h3><p>NeuroData is always hiring exceptional individuals. Here is how to reach us.</p></a>
+</section>
+
 </div>
+

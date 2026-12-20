@@ -18,27 +18,11 @@
 <span class=n>tifffile</span><span class=o>.</span><span class=n>imwrite</span><span class=p>(</span><span class=s2>&quot;data.tiff&quot;</span><span class=p>,</span> <span class=n>data</span><span class=o>=</span><span class=n>np</span><span class=o>.</span><span class=n>transpose</span><span class=p>(</span><span class=n>cutout</span><span class=p>))</span>
 </pre>
 
-<button onclick="copyCodeBlock('{{item.name}}')" class="copyCodeButton tooltip" title="Copy code">
+<button type="button" onclick="copyCodeBlock('{{item.name}}')" data-copy="{{item.name}}" class="copyCodeButton" title="Copy code" aria-label="Copy code">
     <img src="{{g.static('/source/images/clipboard_icon.svg').url.path}}" height=15px alt="Copy">
 </button>
 </div>
 
-<script>
-function copyCodeBlock(el_id) {
-    var copyText = document.getElementById(el_id).textContent;
 
-    var textArea = document.createElement("textarea");
-    textArea.value = copyText;
 
-    textArea.style.position = "fixed"; //avoid scrolling to bottom
-    document.body.appendChild(textArea);
-
-    textArea.focus();
-    textArea.select();
-    document.execCommand("Copy");
-
-    document.body.removeChild(textArea);
-}
-</script>
-
-<p>Documentation for <em>cloud-volume</em> located <a href="https://github.com/seung-lab/cloud-volume">here</a></p>
+<p>Documentation for <em>cloud-volume</em> located <a href="https://github.com/seung-lab/cloud-volume">here</a>.</p>
