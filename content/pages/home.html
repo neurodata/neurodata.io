@@ -164,6 +164,8 @@ packages:
    reach YouTube's play button after 4 s. */
 (function () {
   var START = {{doc.hero_video_start}}, box = document.querySelector('.home .hero .yt');
+  /* If the API never reports PLAYING (blocked script), show the player anyway. */
+  setTimeout(function () { box.classList.add('on'); }, 6000);
   window.onYouTubeIframeAPIReady = function () {
     new YT.Player('yt-player', { events: {
       onReady: function (e) {
@@ -174,7 +176,7 @@ packages:
         }, 4000);
       },
       onStateChange: function (e) {
-        if (e.data === YT.PlayerState.PLAYING) box.classList.remove('clickable');
+        if (e.data === YT.PlayerState.PLAYING) { box.classList.add('on'); box.classList.remove('clickable'); }
         if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(START, true); e.target.playVideo(); }
       }
     }});

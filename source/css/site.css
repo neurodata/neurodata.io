@@ -341,8 +341,10 @@ ul.cv-item span { display: block; }
 /* ---------- home ---------- */
 .home .dark { background: var(--night); color: var(--night-ink); }
 .home h2, .home .hero h1 { text-transform: lowercase; letter-spacing: -.01em; }
-.home .hero { position: relative; min-height: calc(100vh - 64px); display: flex; align-items: flex-end; overflow: hidden; background: var(--night); margin-top: -64px; padding-top: 64px; }
-.home .hero .yt { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: .8; container-type: size; }
+/* Still frame shown at once (EM, like the video's opening) so the hero is never blank while YouTube loads. */
+.home .hero { position: relative; min-height: calc(100vh - 64px); display: flex; align-items: flex-end; overflow: hidden; background: linear-gradient(rgba(5,7,11,.55), rgba(5,7,11,.55)), url("../images/home/hero-poster.jpg") center / cover no-repeat, var(--night); margin-top: -64px; padding-top: 64px; }
+.home .hero .yt { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .8s ease; container-type: size; background: var(--night); }
+.home .hero .yt.on { opacity: .8; }
 .home .hero .yt.clickable { pointer-events: auto; z-index: 3; }
 .home .hero .yt iframe { position: absolute; top: 50%; left: 50%; width: max(100%, 177.78vh); height: max(100%, 56.25vw); transform: translate(-50%, -50%); border: 0; max-width: none; max-height: none; }
 /* Cover the hero box itself (not the viewport), whatever its height: 16:9 video, cropped to fill. */
