@@ -9,13 +9,13 @@
     <div class="crumbs"><a href="/project/ocp/#data">Data</a> / <a href="/project/ocp/#data">Datasets</a> / {{doc.title}}</div>
     {% if doc.data_types %}<p style="margin: 14px 0 0"><span class="chip">{{doc.data_types}}</span></p>{% endif %}
     <h1>{{doc.title}}</h1>
-    {% if doc.description is not none %}<p class="lede">{{doc.description}}</p>{% endif %}
-    {% if doc.long_description is not none %}
-      <p class="hidden long">{{doc.long_description|safe}}</p>
+    {% if doc.description %}<p class="lede">{{doc.description}}</p>{% endif %}
+    {% if doc.long_description %}
+      <div class="hidden long">{{doc.long_description|safe}}</div>
     {% endif %}
     <div class="btns">
       {% if first_viz %}<a class="btn primary" href="{{first_viz.viz}}" target="_blank" rel="noopener">Open in Neuroglancer</a>{% endif %}
-      {% if doc.long_description is not none %}<a href="#" class="button expand">Learn more</a>{% endif %}
+      {% if doc.long_description %}<a href="#" class="button expand">Learn more</a>{% endif %}
       <a class="btn" href="{{g.url('/content/guides/download.md').path}}">Access guide</a>
     </div>
   </div>

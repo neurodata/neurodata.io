@@ -7,15 +7,22 @@
       var open = header.classList.toggle('open');
       toggle.setAttribute('aria-expanded', open);
     });
+    function closeAll(except) {
+      header.querySelectorAll('.nav-item.open').forEach(function (o) {
+        if (o === except) return;
+        o.classList.remove('open'); o.firstElementChild.setAttribute('aria-expanded', 'false');
+      });
+    }
     header.querySelectorAll('.nav-item > button').forEach(function (b) {
       b.addEventListener('click', function () {
         var item = b.parentNode, open = !item.classList.contains('open');
-        header.querySelectorAll('.nav-item.open').forEach(function (o) {
-          o.classList.remove('open'); o.firstElementChild.setAttribute('aria-expanded', 'false');
-        });
+        closeAll(item);
         item.classList.toggle('open', open);
         b.setAttribute('aria-expanded', open);
+        if (!open) b.blur();  /* :focus-within would otherwise keep it visible */
       });
+      /* Hovering another menu closes one opened by click, so two never overlap. */
+      b.parentNode.addEventListener('mouseenter', function () { closeAll(b.parentNode); });
     });
     document.addEventListener('click', function (e) {
       if (!e.target.closest('.nav-item')) header.querySelectorAll('.nav-item.open').forEach(function (o) {
@@ -23,7 +30,10 @@
       });
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') header.querySelectorAll('.nav-item.open').forEach(function (o) { o.classList.remove('open'); });
+      if (e.key !== 'Escape') return;
+      var inMenu = document.activeElement && document.activeElement.closest('.nav-item');
+      closeAll(null);
+      if (inMenu) { var btn = inMenu.querySelector(':scope > button'); btn.focus(); btn.blur(); }
     });
   }
 
@@ -32,14 +42,15 @@
     a.addEventListener('click', function (e) {
       e.preventDefault();
       var box = a.closest('.header, .ds-hero, .copy') || document;
-      box.querySelectorAll('p.hidden').forEach(function (p) { p.classList.toggle('active'); });
+      box.querySelectorAll('.hidden').forEach(function (p) { p.classList.toggle('active'); });
     });
   });
 
   // collapsible tool entries
   document.querySelectorAll('.collapsible').forEach(function (btn) {
+    btn.setAttribute('aria-expanded', 'false');
     btn.addEventListener('click', function () {
-      btn.classList.toggle('active');
+      btn.setAttribute('aria-expanded', btn.classList.toggle('active'));
       var c = btn.nextElementSibling;
       c.style.maxHeight = c.style.maxHeight ? null : c.scrollHeight + 'px';
     });

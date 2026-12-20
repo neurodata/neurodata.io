@@ -1,7 +1,44 @@
 ---
-$title: Data 
+$title: Projects
 $order: 2
 is_category: true
 show_subnav: true
----
 
+projects:
+  - name: Open Connectome Project
+    href: /project/ocp/
+    img: data/kasthuri11thumb.jpg
+    text: Open data and open tools for big-data neuroscience, hosted on the Open NeuroData registry on AWS.
+  - name: Connectomes
+    href: /project/connectomes/
+    img: data/bock11_em_preview.jpg
+    text: Animal connectomes produced from data across many labs, model species, and imaging modalities.
+  - name: Synaptomes
+    href: /project/synaptomes/
+    img: data/collman15.jpg
+    text: Tools to visualize, detect, and label synapses, the principal signaling components of brain circuitry.
+  - name: Claritomes
+    href: /project/claritomes/
+    img: data/deisseroth_thumb.jpg
+    text: "With Karl Deisseroth's lab: software to analyze CLARITY imaging, from registration to fiber tracking."
+  - name: Zebromes
+    href: /project/zebromes/
+    img: data/hildebrand16_thumb.jpg
+    text: "With Florian Engert's lab: an open-source atlas of the larval zebrafish brain, from synapses to behavior."
+  - name: MRI
+    href: /mri/
+    img: home/1.jpg
+    text: Reliable human connectomes at scale, produced with the m2g pipeline from diffusion and functional MRI.
+---
+<div class="header">
+  <span class="kicker">research</span>
+  <h2>Projects</h2>
+</div>
+
+<section class="band"><div class="wrap">
+  <div class="grid g3">
+    {%- for p in doc.projects %}
+    <a class="card img" href="{{p.href}}"><img src="{{g.static('/source/images/' ~ p.img).url.path}}" alt="" loading="lazy"><div class="body"><h3>{{p.name}}</h3><p>{{p.text}}</p></div></a>
+    {%- endfor %}
+  </div>
+</div></section>
