@@ -97,8 +97,6 @@ blockquote { margin: 1em 0; padding-left: 1em; border-left: 3px solid var(--rule
 .nav-menu a small { display: block; color: var(--night-muted); font-size: .8rem; line-height: 1.35; }
 .nav-menu a:hover { background: rgba(255, 255, 255, .06); color: var(--hi-light); text-decoration: none; }
 .nav-menu a.sub { padding-left: 24px; font-size: .9rem; color: var(--night-muted); }
-.join-btn { font-family: var(--font-title); font-size: .92rem; text-transform: lowercase; color: var(--night-ink); padding: 8px 12px; white-space: nowrap; opacity: .88; }
-.join-btn:hover { text-decoration: none; opacity: 1; }
 .nav-toggle { display: none; margin-left: auto; background: none; border: 1px solid var(--night-rule); border-radius: 999px; padding: 7px 14px; color: var(--night-ink); font: inherit; font-family: var(--font-title); font-size: .88rem; text-transform: lowercase; cursor: pointer; }
 
 @media (max-width: 900px) {
@@ -109,7 +107,6 @@ blockquote { margin: 1em 0; padding-left: 1em; border-left: 3px solid var(--rule
   .nav-item > button { width: 100%; justify-content: space-between; padding: 12px 4px; border-bottom: 1px solid var(--night-rule); font-size: 1.05rem; }
   .nav-menu, .nav-item:hover .nav-menu, .nav-item:focus-within .nav-menu { position: static; display: none; box-shadow: none; border: 0; padding: 4px 0 8px 8px; min-width: 0; background: none; }
   .nav-item.open .nav-menu { display: block; }
-  .join-btn { order: 2; }
 }
 
 /* ---------- site footer (always dark) ---------- */
@@ -310,6 +307,7 @@ ul.cv-item span { display: block; }
 .join-page { max-width: 80ch; padding-left: var(--gutter); padding-right: var(--gutter); }
 .join-page > ol > li { margin-bottom: 1em; }
 .join-page .indented { padding: 16px 20px; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius); }
+.join-page .notice { font-size: 1.15rem; padding: 14px 18px; border-left: 3px solid var(--em); background: var(--panel); }
 
 /* ---------- home ---------- */
 .home .dark { background: var(--night); color: var(--night-ink); }
@@ -391,20 +389,16 @@ ul.cv-item span { display: block; }
 .home .pk p { color: var(--muted); font-size: .95rem; margin: 8px 0 12px; }
 .home .pk code { background: none; border: 0; padding: 0; color: var(--muted); }
 @media (max-width: 860px) { .home .pk { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.home .jump { display: flex; gap: 12px; margin-top: 56px; flex-wrap: wrap; }
-.home .jump a { display: inline-flex; align-items: center; gap: 12px; background: var(--night); color: #fff; font-family: var(--font-title); text-transform: lowercase; padding: 14px 20px 14px 14px; border: 1px solid var(--rule); }
-.home .jump a:hover { text-decoration: none; color: var(--hi-light); }
-.home .jump i { background: #fff; color: var(--night); width: 30px; height: 30px; display: grid; place-items: center; font-style: normal; }
 
 .home .blocks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.home .blocks a { min-height: 440px; padding: 44px var(--gutter); display: flex; flex-direction: column; justify-content: flex-end; }
+.home .blocks > * { min-height: 440px; padding: 44px var(--gutter); display: flex; flex-direction: column; justify-content: flex-end; }
 .home .blocks a:hover { text-decoration: none; }
 .home .blocks h3 { font-size: clamp(32px, 3.4vw, 48px); margin: 0 0 12px; text-transform: lowercase; color: inherit; }
 .home .blocks p { margin: 0; max-width: 34ch; }
 .home .b1 { background: var(--night-2); color: #fff; } .home .b1 p { color: var(--night-muted); }
 .home .b2 { background: var(--panel); color: var(--ink); } .home .b2 p { color: var(--muted); }
 .home .b3 { background: var(--night-2); color: #fff; } .home .b3 p { color: var(--night-muted); }
-@media (max-width: 860px) { .home .blocks { grid-template-columns: minmax(0, 1fr); } .home .blocks a { min-height: 240px; } }
+@media (max-width: 860px) { .home .blocks { grid-template-columns: minmax(0, 1fr); } .home .blocks > * { min-height: 240px; } }
 
 /* generic bands and cards (used by the Code page) */
 .band { padding: 60px 0; }
