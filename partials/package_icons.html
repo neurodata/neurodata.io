@@ -33,7 +33,7 @@
             {% if man.ID in package.manuscripts %}
                 <div class="link">
                     <a href="{{man|print_link}}" target="_blank" rel="noopener">
-                        <img src="{{g.static('/source/images/book.png').url.path}}" class="tooltip" title="{{man|print_authors}} ({{man.year}}) {{man|print_title|truncate(35, True)}}">
+                        <img src="{{g.static('/source/images/book.png').url.path}}" class="tooltip" title="{{man|print_authors_jovo|striptags}} ({{man.year}}) {{man|print_title|truncate(35, True)}}">
                     </a>
                 </div>
             {% endif %} 
