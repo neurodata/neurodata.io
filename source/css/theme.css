@@ -1,12 +1,13 @@
 /*
  * Shared theme for neurodata.io, jovo.me and the ProLearn docs.
  *
- * neurodata.io loads this file directly. jovo.me and docs.neurodata.io/ProLearn
- * load it from jsDelivr, which serves this repository's deploy branch:
- *   https://cdn.jsdelivr.net/gh/neurodata/neurodata.io@deploy/source/css/theme.css
- * so a change here reaches all three sites. jsDelivr caches a branch for up to
- * 12 hours at the CDN and 7 days in browsers; purge with
- *   https://purge.jsdelivr.net/gh/neurodata/neurodata.io@deploy/source/css/theme.css
+ * neurodata.io loads this file directly. jovo.me and docs.neurodata.io/prolearn
+ * load it from jsDelivr, pinned to the commit that last changed it:
+ *   https://cdn.jsdelivr.net/gh/neurodata/neurodata.io@<commit>/source/css/theme.css
+ * so a bad change here cannot break those sites. After changing this file and
+ * merging, put the new commit (git log -1 --format=%H origin/deploy -- source/css/theme.css)
+ * in jovo/jovo.github.com index.html, and in neurodata/prolearn docs/conf.py
+ * (html_css_files) and docs/_templates/layout.html (font preloads).
  *
  * Fonts: New Computer Modern (GUST Font License, ../fonts/newcm/), subset to
  * Latin, Latin Extended-A, Greek and common punctuation and math.

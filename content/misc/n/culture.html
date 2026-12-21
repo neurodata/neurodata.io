@@ -19,7 +19,8 @@ $path: /misc/n/culture.html
       <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/symbols/NYSE-GME/" rel="noopener" target="_blank"><span class="blue-text">GME Chart</span></a> by TradingView</div>
       <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
       <script type="text/javascript">
-      new TradingView.widget(
+      // tv.js can be blocked (ad blockers, privacy settings); skip the chart then.
+      if (window.TradingView) new TradingView.widget(
       {
       "width": 880,
       "height": 310,

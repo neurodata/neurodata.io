@@ -12,8 +12,6 @@ static_dirs:
     serve_at: /static/
   - static_dir: /source/css/
     serve_at: /static/css/
-  - static_dir: /source/css-gulp/
-    serve_at: /static/css-gulp/
   - static_dir: /source/favicons/
     serve_at: /static/favicons/
   - static_dir: /source/fonts/
@@ -67,7 +65,3 @@ markdown:
       highlighter: pygments # pygments/plain
       theme: default # Pygments theme name.
 
-preprocessors:
-  - kind: gulp
-    build_task: "css" # Task to run at build time (optional).
-    run_task: "css" # Task to run when the development server runs (optional).
